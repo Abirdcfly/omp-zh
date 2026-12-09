@@ -22,7 +22,9 @@ export interface Catalog {
 	span: Array<[string, string]>;
 	/** 设置项：id -> [标签, 描述]。 */
 	settings: Record<string, [string, string?]>;
-	/** 设置项选项 / 枚举值标签：英文标签 -> 中文标签。 */
+	/** 设置项选项 / 枚举值标签：英文标签 -> 中文标签。
+	 *  键为 "设置项 id|英文标签" 时是该项专属覆盖，优先于全局同标签（同一英文
+	 *  标签在不同设置里含义不同时使用，例如 "Block"）。 */
 	options: Record<string, string>;
 	/** 设置面板标签页：tab id -> 中文名。 */
 	tabs: Record<string, string>;
@@ -207,7 +209,8 @@ export class Translator {
 		return this.#catalog.settings[id];
 	}
 
-	option(label: string): string | undefined {
+	option(label: string, settingId?: string): string | undefined {
+		if (settingId) return this.#catalog.options[`${settingId}|${label}`] ?? this.#catalog.options[label];
 		return this.#catalog.options[label];
 	}
 

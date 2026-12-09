@@ -41,7 +41,7 @@ describe("Translator.text", () => {
 		const t = new Translator(catalog({ span: [["Job", "任务"]] }));
 		expect(t.text("Job failed")).toBe("任务 failed");
 		expect(t.text("Jobber failed")).toBe("Jobber failed");
- 	});
+	});
 
 	test("翻译结果进入缓存且 replace 后失效", () => {
 		const t = new Translator(catalog({ exact: { "Show tools": "显示工具" } }));
@@ -91,6 +91,11 @@ describe("查找接口", () => {
 		expect(t.setting("advisor.enabled")).toEqual(["启用顾问", "配置第二个模型"]);
 		expect(t.setting("missing")).toBeUndefined();
 		expect(t.option("Global")).toBe("全局");
+		expect(t.option("Global", "other.id")).toBe("全局");
+		const t2 = new Translator(catalog({ options: { Block: "方块", "x.id|Block": "阻塞" } }));
+		expect(t2.option("Block")).toBe("方块");
+		expect(t2.option("Block", "x.id")).toBe("阻塞");
+		expect(t2.option("Block", "y.id")).toBe("方块");
 		expect(t.group("Theme")).toBe("主题");
 		expect(t.tab("appearance")).toBe("外观");
 		expect(t.lead("appearance")).toBe("主题与输入区");

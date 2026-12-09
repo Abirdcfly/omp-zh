@@ -64,5 +64,10 @@
   "retry.fallbackChains": ["重试回退链", "按供应商配置的回退模型链，例如 anthropic -> openrouter/anthropic"],
   "retry.fallbackRevertPolicy": ["回退恢复策略", "回退之后何时切回主模型"],
   "providers.anthropic.serverSideFallback": ["Anthropic 服务端回退（Fable 5）", "Claude Fable 5 / Mythos 5 请求被 Anthropic 安全分类器拦截时，在服务端改用 Claude Opus 5 重试（Anthropic `server-side-fallback-2026-06-01` beta）。需主动开启——关闭则所有请求保持未回退行为"],
-  "providers.autoThinkingMaxEffort": ["自动思考上限", "`auto` 分类器可以解析到的最高强度。`xhigh` 让分类器始终比顶端低一档，只有显式 `ultrathink` 才能到达 `max`；`max` 允许分类器判定为极端的轮次在支持该档的模型上按顶档计费"]
+  "providers.autoThinkingMaxEffort": ["自动思考上限", "`auto` 分类器可以解析到的最高强度。`xhigh` 让分类器始终比顶端低一档，只有显式 `ultrathink` 才能到达 `max`；`max` 允许分类器判定为极端的轮次在支持该档的模型上按顶档计费"],
+  "prewalk.escalateTimeoutMs": ["升级判定超时（毫秒）", "Auto Prewalk 的升级判定在设置前等待的毫秒数（默认 1000）；更慢的回答会把任务留给当前模型。判定通常超过一秒才返回时调高"],
+  "thinkingProgressUpdates": ["进度更新替代摘要", "显示模型在工具调用之间写的简短进度备注，而不是思考摘要（Claude Fable 5、Mythos 5.1+、Opus 5.5、Sonnet 5.5）"],
+  "relocateForeignReasoning": ["携带外部推理到 Claude", "切换到 Claude 后，把其他模型推理中的代码块与技术备注保留在其工具结果中，而不是丢弃该推理"],
+  "tier.devin": ["服务档位 — Devin", "Devin 请求的处理档位。`priority` 在模型有快车道时走快车道（线上 id `-fast`、`-priority`、`-lightning`）；与 Devin 模型上的 `/fast` 是同一开关"],
+  "providers.anthropic.cacheKeepalive": ["Anthropic 缓存保活", "你活跃时保持 Claude 订阅会话 1 小时提示缓存温热，每 30 秒续期一次（Anthropic `cache-keepalive-2026-09-03` beta，账户提供时可用）。续期中，缓存约在最后一次续期 5 分钟后过期，而非最后一次请求 1 小时后"]
 }

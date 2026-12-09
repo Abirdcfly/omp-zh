@@ -17,5 +17,6 @@
   "eval.workpool.freshAgents": ["Workpool 全新代理", "为 workpool 的每个条目新建子代理，而不是复用工作进程或批量排队"],
   "eval.autoBackground.enabled": ["Eval 自动后台", "自动把长时间运行的 eval 代码单元转入后台，稍后交付结果"],
   "python.kernelMode": ["Python 内核模式", "在多次 eval 调用间保持 IPython 内核存活，还是每次重新启动"],
-  "python.interpreter": ["Python 解释器", "可选：指定确切的 Python 可执行文件路径。设置后将跳过自动的 Python 运行时发现"]
+  "python.interpreter": ["Python 解释器", "可选：指定确切的 Python 可执行文件路径。设置后将跳过自动的 Python 运行时发现"],
+  "bash.reapBackground": ["回收后台进程", "代理停止时提醒其 bash 调用遗留的运行进程（`cmd &`、`nohup`），并让你选择回收还是任其继续"]
 }

@@ -41,5 +41,19 @@
   "claudeResets.minBlockedMinutes": ["Claude 自动兑换最小阻塞", "仅当自然解除阻塞的时间（已耗尽的覆盖窗口中最近的重置时间）至少还有这么多分钟时才自动兑换。仅有 5 小时窗口的重置绝不会用于每周或按模型范围的阻塞"],
   "claudeResets.keepCredits": ["Claude 自动兑换保留数", "至少保留这么多次 Claude 重置额度（0 表示最后一次符合条件的重置也可自动消耗）。该保留数适用于提前抢救，但不适用于 5 分钟内即将过期的符合条件的重置"],
   "claudeResets.salvageHorizonHours": ["Claude 重置抢救时间窗", "启用自动兑换后，在服务端选定的 Cedar 重置过期前的这多少小时内，若其覆盖窗口有实际使用则使用它。0 关闭提前抢救；5 分钟内即将过期的符合条件的 Cedar 或 Juniper 重置仍会尝试，不受使用量或保留数限制。供应商额度要求仍然适用"],
-  "provider.appendOnlyContext": ["只追加上下文", "缓存系统提示词与工具规格，并保持只追加的消息日志，使供应商前缀缓存（DeepSeek、小米/SGLang、Anthropic）命中率最大化。已知的前缀缓存供应商会自动启用"]
+  "provider.appendOnlyContext": ["只追加上下文", "缓存系统提示词与工具规格，并保持只追加的消息日志，使供应商前缀缓存（DeepSeek、小米/SGLang、Anthropic）命中率最大化。已知的前缀缓存供应商会自动启用"],
+  "providers.openaiExternalWebAccess": ["OpenAI 实时网页搜索", "让 OpenAI API 网页搜索抓取实时页面。关闭时只搜索 OpenAI 的缓存索引；医疗模型只搜索其临床索引"],
+  "providers.cacheWarmingStrategy": ["缓存预热策略", "刷新不再划算时如何桥接长工具调用：在缓存过期前压缩历史，或任由它过期"],
+  "providers.cacheWarmingCompactPercent": ["缓存桥压缩百分比", "长工具调用可用压缩桥接前，提示词需达到上下文窗口的百分比；与令牌上限取较低者"],
+  "providers.cacheWarmingCompactTokens": ["缓存桥压缩令牌", "提示词令牌达到该值后，长工具调用可用压缩桥接；与窗口百分比取较低者"],
+  "codexResets.autoRedeem5h": ["Codex 自动兑换已存重置（5 小时）", "仅在 5 小时窗口（以及从 5 小时/每周恢复并衰减为仅 5 小时的授予）上花费已存的 Codex 重置。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "codexResets.autoRedeemWeekly": ["Codex 自动兑换已存重置（每周）", "在每周或按模型范围的块上花费已存的 Codex 重置。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "codexResets.expirySalvage": ["Codex 重置过期抢救", "在授予的 5 小时部分过期、而整个重置仍可挽救时，花费已存的 Codex 重置（剩余窗口回退为 5 小时）。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "claudeResets.autoRedeem5h": ["Claude 自动兑换已存重置（5 小时）", "仅在 5 小时窗口（以及从 5 小时/每周恢复并衰减为仅 5 小时的授予）上花费已存的 Claude 重置。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "claudeResets.autoRedeemWeekly": ["Claude 自动兑换已存重置（每周）", "在每周或按模型范围的块、以及最完整覆盖上限为每周的过期授予上花费 Claude Cedar 重置。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "claudeResets.autoRedeemFable": ["Claude 自动兑换 Fable 重置", "花费 Claude Fable 发布重置（恢复 Fable 每周用量与 5 小时窗口）。只有此设置管理它们。未设置：花费前询问，没有提示绝不花费；是：直接花费不询问；否：绝不花费"],
+  "usage.refreshInterval": ["用量刷新", "omp 多久轮询一次供应商用量端点，用于状态行配额与账户排名。关闭：无后台轮询，用量来自响应头、/usage 与重置；授权代理按自身计划轮询"],
+  "exa.searchMode": ["Exa 搜索模式", "使用 API 密钥时 Exa 的搜索方式"],
+  "speech.cloud": ["云端语音发声", "通过配置的云端语音模型发声（modelRoles.speech 中的 openai-speech/xai-tts 及其回退），把每个语音段发送到该端点。关闭时发声保持在本地 Phonon"],
+  "live.sleepPrevention": ["直播防休眠", "在整个已连接的直播通话期间保持机器清醒，包括收听间隙与轮次之间；手动锁定仍有效"]
 }

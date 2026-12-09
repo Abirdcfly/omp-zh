@@ -54,5 +54,22 @@
   "stt.submitTrigger": ["语音提交时机", "语音听写何时自动提交：从不、松开后（2 个词以上）、松开且句子完整，或我说“提交”时"],
   "session.worktreeScope": ["恢复会话范围", "恢复选择器中的“当前目录”是否包含同一仓库其它 worktree 的会话"],
   "power.sleepPrevention": ["阻止休眠", "代理执行轮次时阻止系统休眠；空闲会话（包括在等后台任务的）不会阻止。各档位是累加的——高档包含低档的全部标志"],
-  "features.unexpectedStopDetection": ["异常停止检测", "助手没有可见消息就停止时自动恢复。Smart 还会用小模型对纯文本停止做分类判断"]
+  "features.unexpectedStopDetection": ["异常停止检测", "助手没有可见消息就停止时自动恢复。Smart 还会用小模型对纯文本停止做分类判断"],
+  "git.childRepoDiscovery": ["发现子仓库", "在仓库外时扫描直接子目录，找到唯一一个子检出时采用它，用于状态行、git/PR 查询与提示词上下文"],
+  "tui.vimShowCommand": ["Vim 显示按键", "在状态行显示正在输入的按键，类似 Vim 的 showcmd：15d 会在最终按下 d 之前显示。模式指示器隐藏时也会显示"],
+  "tui.vimYankToClipboard": ["Vim 复制到剪贴板", "Vim 每次复制时同时复制到系统剪贴板，如同 Vim 的 clipboard=unnamed。关闭时只有 \"+y 与 \"*y 会复制"],
+  "tui.vimStartMode": ["Vim 起始模式", "每条新提示词开始时的模式：启动时、每条消息发送后，以及对话框文本框中"],
+  "input.confirmExit": ["退出确认", "在空编辑器上按 ⌃D 退出前如何处理：不确认（立即退出）、短时间内再按一次，或询问确认"],
+  "input.confirmClear": ["清除确认", "在非空提示词上按 ⌃C 清除前如何处理：不确认（立即清除）、短时间内再按一次，或询问确认"],
+  "input.confirmInterrupt": ["停止轮次确认", "主代理轮次运行中按 ⎋ 时先询问是否停止；停止控件仍会立即停止"],
+  "input.continueShortcuts": ["继续快捷键", "单独提交其中任一内容时恢复代理而不发送消息，并中断正在运行的轮次；未启用的内容照常作为普通消息发送"],
+  "startup.modelScopeNotice": ["模型范围提示", "启动时若 --models 或 enabledModels 限定了模型，列出 Ctrl+P 可循环切换的模型。静默启动仍会抑制该提示"],
+  "magicKeywords.ultrathink": ["ultrathink 关键词", "允许单独输入 ultrathink：使用最高自动思考强度并追加其隐藏提示"],
+  "magicKeywords.chillax": ["chillax 关键词", "允许单独输入 chillax：把思考降到模型最低档（支持按消息设定 effort 的模型甚至可在轮次中途），并追加其隐藏提示"],
+  "magicKeywords.orchestrate": ["orchestrate 关键词", "允许单独输入 orchestrate：追加其隐藏的多代理编排提示"],
+  "magicKeywords.workflow": ["workflow 关键词", "允许单独输入 workflow：追加其隐藏的 eval 工作流提示"],
+  "magicKeywords.jevify": ["jevify 关键词", "允许单独输入 jevify：追加其隐藏的批量判定分类提示"],
+  "pty.notify": ["控制台通知", "交互式控制台（bash 的 pty）等待你输入时通知"],
+  "tools.approvalKeys": ["审批按键", "能够回答审批提示的按键。严格模式忽略 Enter，并把方向键留给编辑器：习惯性按 Enter 不会批准、拒绝，也不会发送写了一半的草稿；用点击或审批键（Ctrl+Enter）批准，Esc 拒绝"],
+  "toolInterceptor.enabled": ["工具拦截器", "在提示审批前，拦截符合拦截器模式或判定问题的工具调用"]
 }

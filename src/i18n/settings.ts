@@ -101,7 +101,7 @@ export class SettingsPatch {
 			if (Array.isArray(options)) {
 				for (const option of options) {
 					if (!option || typeof option !== "object") continue;
-					this.#translateOption(option, translator, "label");
+					this.#translateOption(option, translator, "label", setting.id);
 					this.#translateOption(option, translator, "description");
 				}
 			}
@@ -114,10 +114,10 @@ export class SettingsPatch {
 		return this.#stats;
 	}
 
-	#translateOption(option: Record<string, any>, translator: Translator, key: string): void {
+	#translateOption(option: Record<string, any>, translator: Translator, key: string, settingId?: string): void {
 		const value = option[key];
 		if (typeof value !== "string") return;
-		const zh = key === "label" ? translator.option(value) : translator.text(value);
+		const zh = key === "label" ? translator.option(value, settingId) : translator.text(value);
 		if (!zh || zh === value) return;
 		if (this.#set(option, key, zh)) this.#stats.options++;
 	}

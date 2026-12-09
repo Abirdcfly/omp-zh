@@ -44,5 +44,8 @@
   "commands.enableClaudeUser": ["Claude 用户命令", "从 ~/.claude/commands/ 加载命令"],
   "commands.enableClaudeProject": ["Claude 项目命令", "从 .claude/commands/ 加载命令"],
   "commands.enableOpencodeUser": ["OpenCode 用户命令", "从 ~/.config/opencode/commands/ 加载命令"],
-  "commands.enableOpencodeProject": ["OpenCode 项目命令", "从 .opencode/commands/ 加载命令"]
+  "commands.enableOpencodeProject": ["OpenCode 项目命令", "从 .opencode/commands/ 加载命令"],
+  "task.crossInstance": ["跨实例消息", "允许 task 向其它 omp 实例的代理发送消息"],
+  "task.peerMessaging": ["代理间消息", "允许子代理通过 agent: 消息相互沟通"],
+  "task.pendingJobs": ["遗留任务处理", "主代理停止时，对其未完成任务的处理方式"]
 }

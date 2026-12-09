@@ -29,5 +29,6 @@
   "snapcompact.toolResults": ["Snapcompact 工具结果", "实验性：把较大的工具结果（含最新一条）渲染成高密度 PNG 图片而非文本（仅视觉模型）。可省下累积的搜索与命令输出 token；读取类结果仍保持文本，除非已知该模型能从图片精确编辑"],
   "tools.format": ["工具调用模式", "控制工具如何暴露给模型。Auto 使用供应商原生工具调用，除非所选模型被标记为不支持，此时回退到 GLM 自有方言；Native 强制使用供应商原生工具；其余取值则强制使用指定的自有方言"],
   "snapcompact.shape": ["Snapcompact 形状", "snapcompact 输出文本时使用的画框形状（压缩归档与内联图片化）。Auto 会按当前模型选择合适形状"],
-  "branchSummary.enabled": ["分支摘要", "离开分支时提示生成摘要"]
+  "branchSummary.enabled": ["分支摘要", "离开分支时提示生成摘要"],
+  "compaction.handoffTimeoutSeconds": ["交接超时（秒）", "交接文档在判定失败前允许生成的秒数，之后自动压缩尝试下一种方法；0 不设限制"]
 }
