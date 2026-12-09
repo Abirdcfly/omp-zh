@@ -1,6 +1,6 @@
 {
   "name": "omp-zh",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "description": "oh-my-pi 简体中文汉化插件：界面、斜杠命令、设置面板与常用对话提示全中文",
   "license": "MIT",

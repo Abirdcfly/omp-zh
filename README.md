@@ -1,6 +1,6 @@
 # omp-zh
 
-[`oh-my-pi`](https://github.com/can1357/oh-my-pi)（命令 `omp`）的简体中文汉化插件，基线版本 **18.22.2**。
+[`oh-my-pi`](https://github.com/can1357/oh-my-pi)（命令 `omp`）的简体中文汉化插件。实测基线 **18.22.2**，已适配 **19.x**（实测 `omp/19.4.9`）。
 
 装上之后，`omp` 的设置面板、斜杠命令说明、补全提示、界面文案全部显示中文；命令名、配置键名、代码标识符、路径与产品专名保持原样，避免影响可执行性。
 
@@ -8,7 +8,7 @@
 
 | 区域 | 覆盖情况 | 生效方式 |
 | --- | --- | --- |
-| 设置面板 | 462/462 条设置项，10 个标签页、10 条导语、62 个分组、269 个选项标签 | 改写 `config/registry` 的 `ui` 元数据与 `@oh-my-pi/pi-tui/overlays/settings-defs` 的 `TAB_METADATA` / `TAB_LEADS` / `TAB_GROUPS` |
+| 设置面板 | **19.x（19.4.9）：522/522 条设置项、63 个分组、198 条选项词表（运行时命中 670+ 处选项）**；18.x：462/462 条设置项，另含 10 个标签页名与 10 条导语（19.x 标签页名/导语见已知边界） | 改写 `config/registry` 的 `ui` 元数据与 `settings-defs` 的 `TAB_GROUPS`（18.x 还有 `TAB_METADATA` / `TAB_LEADS`） |
 | 斜杠命令 | 89 个顶层命令 + 130 个子命令说明 | 改写 `BUILTIN_SLASH_COMMANDS_INTERNAL` 的 spec 描述 |
 | 补全 / 内联提示 | 技能命令、扩展命令、状态文案 | 包裹 `addAutocompleteProvider`，只翻译说明字段 |
 | 界面文案 | 对话框、命令报告、提示卡、警告行 | 包裹 `Text` 原型的 `describe()` / `render()` |
@@ -17,11 +17,12 @@
 已知边界（上游没有对应接口，无法从插件侧改写）：
 
 - 状态栏、footer / header 的自定义渲染（交互与 RPC 模式下 `setFooter` / `setHeader` 是空操作）；
+- 19.x 起设置面板的标签页名与导语内联在未导出模块（`ui/overlays/settings/pages.ts`）中，插件侧拿不到引用，标签页名保持英文；设置条目、分组、选项仍是中文；
 - 帮助正文、模型输出、工具原始输出（这些属于内容而非界面文案）。
 
 ## 环境要求
 
-- `omp` **18.22.2** 是实测基线（`omp --version` 输出 `omp/18.22.2`）；
+- `omp` **18.22.2** 是实测基线，**19.x 同样实测通过（19.4.9）**；更低版本不保证完全生效；
 - `omp` 自身以 TypeScript 源码方式加载扩展，无需预编译。
 
 ## 安装
@@ -101,7 +102,7 @@ bun scripts/extract-omp.ts <oh-my-pi 源码目录>  # 从上游源码重抽设�
 | 新增设置项 / 命令 / 文案 | 照常工作；新条目显示英文（词表里没有对应 id），用 `capture` 收集后补词表即可 |
 | 设置项 id 改名或删除 | 旧词条失效但不报错，`scripts/coverage.ts` 会把缺口逐条列出来 |
 | `config/registry` 或设置项 `ui` 结构变化 | 设置面板退回英文（标签页名可能仍为中文，取决于下一行那个包） |
-| `@oh-my-pi/pi-tui/overlays/settings-defs` 改名或移除 | 标签页名、导语、分组退回英文，设置条目本身仍是中文 |
+| `settings-defs` 模块迁移 | **已处理**：19.x 从 `@oh-my-pi/pi-tui/overlays/settings-defs` 迁至 `@oh-my-pi/pi-coding-agent/config/settings-defs`，插件按候选路径自动解析，18.x / 19.x 都能加载；若未来该模块再被移除，标签页名、导语、分组退回英文，设置条目本身仍是中文 |
 | `BUILTIN_SLASH_COMMANDS_INTERNAL` 改名 | 命令说明退回英文，命令本身照常可用 |
 | 根包不再导出 `Text` | 对话框、命令报告等界面文案退回英文 |
 | 任一注入面在运行时抛异常 | 只有该区域降级，`/zh-cn status` 会显示「降级（上游接口不匹配）」，其余区域继续中文 |
