@@ -78,7 +78,7 @@ catalog/
 └── commands.json        # { "<命令名>": "中文说明", "<命令名>:<子命令>": "中文说明" }
 ```
 
-词表是纯数据，新增分片不用改代码：`src/i18n/catalog.ts` 会读取 `catalog/settings/` 下所有 `*.json` 并合并。
+词表是纯数据，新增分片不用改代码。`src/i18n/catalog.ts` 会读取 `catalog/settings/` 下所有 `*.json` 并合并。
 
 ## 开发与校验
 
@@ -116,7 +116,7 @@ bun scripts/coverage.ts                          # 看哪些 id 掉出了词表
 
 再在 `omp` 里执行 `/zh-cn status` 看三块补丁的改写数量，必要时用 `/zh-cn capture on` 把漏掉的界面文案收集到 `<agentDir>/omp-zh-missing.log`。
 
-反过来，若安装的是低于 18.22.2 的版本：插件不保证完全生效，同样靠上面两步自查；`omp` 不会因为版本不符而拒绝加载。
+反过来，若安装的是低于 18.22.2 的版本：插件不保证完全生效，同样靠上面两步自查。`omp` 不会因为版本不符而拒绝加载。
 
 ## 版本策略
 
