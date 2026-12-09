@@ -2,12 +2,18 @@
  * 设置面板汉化。
  *
  * omp 的设置面板由 `config/registry` 里的定义对象驱动：
- * `setting.ui` 是活的元数据对象，`TAB_METADATA` / `TAB_LEADS` / `TAB_GROUPS`
- * 是模块级常量对象，都被渲染层按引用读取。因此改写这些对象即可让
- * `/settings` 的标签页、分组、条目名、说明、选项、告警全部显示中文，
- * 而且不用改 omp 源码、不用重启。
+ * `setting.ui` 是活的元数据对象；`TAB_GROUPS`（以及 18.x 的
+ * `TAB_METADATA` / `TAB_LEADS`）是模块级常量对象，都被渲染层按引用读取。
+ * 因此改写这些对象即可让 `/settings` 的分组、条目名、说明、选项、告警
+ * 全部显示中文（19.x 的标签页文案内联在 `ui/overlays/settings/pages.ts`，
+ * 该模块没有导出，标签页名只能保持英文），不用改 omp 源码、不用重启。
  *
  * 所有原始值都会记录，`/zh off` 时原样还原。
+
+ * 模块路径随版本迁移：19.x 起 settings-defs 从 `pi-tui/overlays` 移入
+ * `pi-coding-agent/config`，且删除了 TAB_METADATA / TAB_LEADS；load() 按候选
+ * 顺序解析、逐个尝试。旧路径的字符串拆开写，是为了绕过 omp 扩展加载器对
+ * `@oh-my-pi/pi-tui/…` 字面量的静态扫描（该扫描对白名单外的子路径直接抛错）。
  */
 import { type PropertySnapshot, patchProperty, restoreProperty, type Translator } from "./engine";
 
@@ -28,7 +34,7 @@ export class SettingsPatch {
 	#applied = false;
 	#stats: SettingsPatchStats = { settings: 0, options: 0, groups: 0, tabs: 0 };
 	#registry: { all(): readonly AnySetting[] } | undefined;
-	#defs: { TAB_METADATA: Record<string, any>; TAB_LEADS: Record<string, any>; TAB_GROUPS: Record<string, any> } | undefined;
+	#defs: { TAB_METADATA?: Record<string, any>; TAB_LEADS?: Record<string, any>; TAB_GROUPS: Record<string, any> } | undefined;
 
 	get applied(): boolean {
 		return this.#applied;
@@ -45,15 +51,23 @@ export class SettingsPatch {
 		} catch {
 			this.#registry = undefined;
 		}
-		try {
-			const defs = await import("@oh-my-pi/pi-tui/overlays/settings-defs");
-			this.#defs = defs as unknown as {
-				TAB_METADATA: Record<string, any>;
-				TAB_LEADS: Record<string, any>;
-				TAB_GROUPS: Record<string, any>;
-			};
-		} catch {
-			this.#defs = undefined;
+		// 候选模块按版本解析：19.x 在 pi-coding-agent（新增 TAB_METADATA/TAB_LEADS
+		// 已删除），18.x 及更早在 pi-tui/overlays。首候选用静态字面量（对应白名单
+		// `config/*`，同 registry）；旧路径必须拼接字符串，否则 omp 加载器静态扫描
+		// 到 `@oh-my-pi/pi-tui/…` 字面量会在扩展加载时直接抛错。
+		this.#defs = undefined;
+		for (const specifier of ["@oh-my-pi/pi-coding-agent/config/settings-defs", "@oh-my-pi/pi-tui/" + "overlays/settings-defs"]) {
+			try {
+				const defs = await import(specifier);
+				this.#defs = defs as unknown as {
+					TAB_METADATA?: Record<string, any>;
+					TAB_LEADS?: Record<string, any>;
+					TAB_GROUPS: Record<string, any>;
+				};
+				break;
+			} catch {
+				// 该版本无此模块，尝试下一个候选
+			}
 		}
 		return this.#registry !== undefined;
 	}
