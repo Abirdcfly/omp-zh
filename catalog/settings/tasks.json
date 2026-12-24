@@ -47,5 +47,8 @@
   "commands.enableOpencodeProject": ["OpenCode 项目命令", "从 .opencode/commands/ 加载命令"],
   "task.crossInstance": ["跨实例消息", "允许 task 向其它 omp 实例的代理发送消息"],
   "task.peerMessaging": ["代理间消息", "允许子代理通过 agent: 消息相互沟通"],
-  "task.pendingJobs": ["遗留任务处理", "主代理停止时，对其未完成任务的处理方式"]
+  "task.pendingJobs": ["遗留任务处理", "主代理停止时，对其未完成任务的处理方式"],
+  "task.maxIdleAgents": ["最大空闲代理数", "同时有多少个已完成的子代理留在内存中。超出后，空闲最久的会立即暂存到磁盘，甚至早于其空闲 TTL；发消息或恢复时会自动唤醒。0 表示不限制。"],
+  "task.capEffortAtParent": ["子代理强度不超过父代理", "阻止子代理比派生它的会话思考得更深：父代理的思考等级会限制子代理自身的等级、`effort` 提示及之后的强度调整（重新唤醒后也如此），父代理思考为 `off` 时派生的子代理也关闭思考。禁用后每个子代理按各自配置的等级思考。用户的 `^model:level` 标签永不受限。"],
+  "task.promptCacheFanout": ["共享子代理提示词缓存头", "在 OpenAI GPT-5.6+ 上同时启动的子代理让第一个把共享系统提示词写入提示词缓存；其余子代理等待它的首次输出，然后读取"]
 }

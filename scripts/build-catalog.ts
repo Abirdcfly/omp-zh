@@ -44,7 +44,7 @@ for (const [tab, label] of Object.entries(catalog.tabs)) {
 }
 
 for (const key of Object.keys(catalog.commands)) {
-	if (!/^[a-z0-9-]+(?::[a-z0-9 -]+)?$/i.test(key)) problems.push(`命令 key 形态异常：${key}`);
+	if (!/^[a-z0-9-]+(?::[a-z0-9 _-]+)?$/i.test(key)) problems.push(`命令 key 形态异常：${key}`);
 }
 
 mkdirSync(dirname(outFile), { recursive: true });
