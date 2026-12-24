@@ -36,6 +36,38 @@ function agentDirectory(): Promise<string | undefined> {
 		.catch(() => undefined);
 }
 
+/** omp /settings 里的插件设置（omp-plugins.lock.json）。与 omp-zh.json 合并，前者优先。 */
+async function readPluginSettings(): Promise<Record<string, unknown>> {
+	try {
+		// 扩展加载器会静态扫描已知子路径，且子路径随 omp 版本迁移，只能运行时动态解析。
+		const specifier = "@oh-my-pi/pi-coding-agent/" + "extensibility/plugins/loader";
+		const mod = await import(specifier);
+		if ("getPluginSettings" in mod && typeof mod.getPluginSettings === "function") {
+			return (await mod.getPluginSettings("omp-zh", process.cwd())) ?? {};
+		}
+	} catch {
+		// 不是以插件方式安装时没有插件设置，回退到 omp-zh.json。
+	}
+	return {};
+}
+
+/** 通过 /zh-cn 改动时同步写回插件设置，避免被 /settings 里的旧值覆盖。 */
+async function writePluginSettings(config: ZhConfig): Promise<void> {
+	try {
+		// 同上：子路径随 omp 版本迁移，只能运行时动态解析。
+		const specifier = "@oh-my-pi/pi-coding-agent/" + "extensibility/plugins/manager";
+		const mod = await import(specifier);
+		if (!("PluginManager" in mod) || typeof mod.PluginManager !== "function") return;
+		const manager = new mod.PluginManager(process.cwd());
+		if (!manager || typeof manager.setPluginSetting !== "function") return;
+		for (const key of ["enabled", "scope", "chrome", "capture"] as const) {
+			await manager.setPluginSetting("omp-zh", key, config[key]);
+		}
+	} catch {
+		// 不是以插件方式安装或写入失败时，omp-zh.json 仍然生效。
+	}
+}
+
 function summarize(translator: Translator): string {
 	const stats = translator.stats;
 	return `词表 ${stats.exact + stats.prefix + stats.regex + stats.span} 条，设置项 ${stats.settings} 条，命令 ${stats.commands} 条`;
@@ -74,7 +106,7 @@ function applyAll(translator: Translator, config: ZhConfig): string {
 				const current = singleton.config ?? config;
 				return current.enabled && current.chrome && (current.scope === "all" || current.scope === "chrome");
 			},
-			(singleton.config ?? config).capture,
+			() => (singleton.config ?? config).capture,
 		);
 		if (chromeStats.active) {
 			parts.push(config.chrome && scopeIncludes(config, "chrome") ? "界面文案已接管" : "界面文案待命");
@@ -127,7 +159,7 @@ function revertAll(): void {
 
 export default async function ompZh(pi: any) {
 	singleton.agentDir = await agentDirectory();
-	const store = createConfigStore(singleton.agentDir);
+	const store = createConfigStore(singleton.agentDir, await readPluginSettings());
 	singleton.config = store.read();
 	const captureFile = singleton.agentDir ? join(singleton.agentDir, "omp-zh-missing.log") : undefined;
 
@@ -176,22 +208,26 @@ export default async function ompZh(pi: any) {
 		singleton.config = config;
 		let message: string;
 		let level: "info" | "error" | "warning" = "info";
+		let changed = false;
 
 		switch (action.toLowerCase()) {
 			case "on":
 			case "enable":
 				config.enabled = true;
+				changed = true;
 				applyAll(translator, config);
 				message = `中文界面已启用。${summarize(translator)}`;
 				break;
 			case "off":
 			case "disable":
 				config.enabled = false;
+				changed = true;
 				revertAll();
 				message = "已恢复 omp 原始英文界面。";
 				break;
 			case "toggle":
 				config.enabled = !config.enabled;
+				changed = true;
 				if (config.enabled) applyAll(translator, config);
 				else revertAll();
 				message = config.enabled ? "中文界面已启用。" : "已恢复 omp 原始英文界面。";
@@ -204,6 +240,7 @@ export default async function ompZh(pi: any) {
 					break;
 				}
 				config.scope = scope;
+				changed = true;
 				revertAll();
 				if (config.enabled) applyAll(translator, config);
 				message = `汉化范围已设为：${scope}。重新打开 /settings 后生效。`;
@@ -214,6 +251,7 @@ export default async function ompZh(pi: any) {
 				if (["on", "1", "true", "yes"].includes(value)) config.capture = true;
 				else if (["off", "0", "false", "no"].includes(value)) config.capture = false;
 				else config.capture = !config.capture;
+				changed = true;
 				if (singleton.config) singleton.config = config;
 				message = config.capture
 					? `缺词收集已开启，未翻译的界面文案会写入 ${captureFile ?? "日志"}。`
@@ -246,6 +284,7 @@ export default async function ompZh(pi: any) {
 
 		singleton.config = config;
 		store.write(config);
+		if (changed) await writePluginSettings(config);
 		repaint(ctx);
 		ctx?.ui?.notify?.(message, level);
 	};

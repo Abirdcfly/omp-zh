@@ -37,7 +37,10 @@ export interface ConfigStore {
 	path: string;
 }
 
-export function createConfigStore(agentDirPath: string | undefined): ConfigStore {
+export function createConfigStore(
+	agentDirPath: string | undefined,
+	pluginSettings: Record<string, unknown> = {},
+): ConfigStore {
 	const dir = agentDirPath && agentDirPath.length > 0 ? agentDirPath : join(homedir(), ".omp", "agent");
 	const file = join(dir, "omp-zh.json");
 
@@ -64,12 +67,27 @@ export function createConfigStore(agentDirPath: string | undefined): ConfigStore
 		path: file,
 		read() {
 			const fileConfig = readFile();
-			const scope = parseScope(fileConfig.scope);
+			const pluginScope = parseScope(pluginSettings.scope);
 			const merged: ZhConfig = {
-				enabled: typeof fileConfig.enabled === "boolean" ? fileConfig.enabled : DEFAULT_CONFIG.enabled,
-				scope: scope ?? DEFAULT_CONFIG.scope,
-				chrome: typeof fileConfig.chrome === "boolean" ? fileConfig.chrome : DEFAULT_CONFIG.chrome,
-				capture: typeof fileConfig.capture === "boolean" ? fileConfig.capture : DEFAULT_CONFIG.capture,
+				enabled:
+					typeof pluginSettings.enabled === "boolean"
+						? pluginSettings.enabled
+						: typeof fileConfig.enabled === "boolean"
+							? fileConfig.enabled
+							: DEFAULT_CONFIG.enabled,
+				scope: pluginScope ?? parseScope(fileConfig.scope) ?? DEFAULT_CONFIG.scope,
+				chrome:
+					typeof pluginSettings.chrome === "boolean"
+						? pluginSettings.chrome
+						: typeof fileConfig.chrome === "boolean"
+							? fileConfig.chrome
+							: DEFAULT_CONFIG.chrome,
+				capture:
+					typeof pluginSettings.capture === "boolean"
+						? pluginSettings.capture
+						: typeof fileConfig.capture === "boolean"
+							? fileConfig.capture
+							: DEFAULT_CONFIG.capture,
 			};
 			return fromEnv(merged);
 		},

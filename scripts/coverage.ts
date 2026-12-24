@@ -21,6 +21,12 @@ const manifestPath = resolve(packageRoot, "scripts/snapshot/settings-18.22.2.jso
 
 async function fromRuntime(): Promise<Def[]> {
 	try {
+		// 19.x 的设置项在导入 all-settings 时才会注册进 registry。
+		try {
+			await import("@oh-my-pi/pi-coding-agent/config/all-settings");
+		} catch {
+			// 18.x 没有这个模块，registry 自身已加载。
+		}
 		const registry = (await import("@oh-my-pi/pi-coding-agent/config/registry")) as any;
 		const all = typeof registry.all === "function" ? registry.all() : [];
 		return all
