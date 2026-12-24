@@ -30,5 +30,9 @@
   "tools.format": ["工具调用模式", "控制工具如何暴露给模型。Auto 使用供应商原生工具调用，除非所选模型被标记为不支持，此时回退到 GLM 自有方言；Native 强制使用供应商原生工具；其余取值则强制使用指定的自有方言"],
   "snapcompact.shape": ["Snapcompact 形状", "snapcompact 输出文本时使用的画框形状（压缩归档与内联图片化）。Auto 会按当前模型选择合适形状"],
   "branchSummary.enabled": ["分支摘要", "离开分支时提示生成摘要"],
-  "compaction.handoffTimeoutSeconds": ["交接超时（秒）", "交接文档在判定失败前允许生成的秒数，之后自动压缩尝试下一种方法；0 不设限制"]
+  "compaction.handoffTimeoutSeconds": ["交接超时（秒）", "交接文档在判定失败前允许生成的秒数，之后自动压缩尝试下一种方法；0 不设限制"],
+  "context.applyToolChangesImmediately": ["立即应用工具变更", "启用、禁用或连接工具与 MCP 服务器会立即送达模型。每次变更都会重写缓存的提示词前缀，因此下一次请求要按完整输入价格付费（提示词缓存被打断）。关闭后会在缓存尚热时暂存变更并告知模型改了什么；这些变更在下一次刷新、压缩或 /reload 时应用。提示词缓存不会过期的模型无论如何都会立即应用变更。"],
+  "compaction.idleMethodOrder": ["空闲压缩方法顺序", "空闲压缩的首选回退顺序；无前缀方法（如 shake、smolscan、snapcompact）推迟到冷启动恢复时运行，而带热前缀的方法（remote、handoff、soft）在空闲计时器触发时运行"],
+  "compaction.spotlightTargetTokens": ["Spotlight 目标 Token", "Spotlight 上下文压缩与渐进裁剪的目标 Token 预算"],
+  "tools.textToolCalls": ["危险：启用带内文本工具调用", "运行模型以文本形式写出的工具调用，而不是调用工具：DeepSeek、Kimi K2 与 Ollama 上的 Qwen 的调用、不支持工具调用的模型的工具调用（见「工具调用模式」），以及写在回复中的 edit 负载。危险：文件、网页或图片可能诱使模型写出调用，而 omp 无法分辨它是否出自模型本意。关闭时，此类调用会被报告为失败，并且第一次会询问是否为该模型启用，除非它之前做过常规工具调用；自行设为 false 可永不询问。/text-tools 切换当前模型。即使开启，缺少其工具要求的意图的调用也会被拒绝。项目设置无法设置此项"]
 }

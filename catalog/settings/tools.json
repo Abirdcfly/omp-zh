@@ -103,5 +103,11 @@
   "mcp.shared": ["共享 MCP 服务器", "允许扩展共享同一个 MCP 服务器连接，而不是各自拉起一个进程"],
   "mcp.idleStopMinutes": ["MCP 空闲停止（分钟）", "MCP 服务器空闲多少分钟后停止，下次调用时再启动；0 保持常驻"],
   "mcp.evalNamespaces": ["MCP eval 命名空间", "允许 eval 代码单元通过这些命名空间调用已挂载 MCP 服务器的工具（逗号分隔，留空禁用）"],
-  "mcp.builtinTransforms": ["MCP 内置参数转换", "把 MCP 工具的内置参数转换（base64、JSON 包装）应用到 eval 发起的调用"]
+  "mcp.builtinTransforms": ["MCP 内置参数转换", "把 MCP 工具的内置参数转换（base64、JSON 包装）应用到 eval 发起的调用"],
+  "tools.agentCursorStyle": ["代理光标样式", "计算机使用与 Chrome 中继的箭头样式，独立于终端主题"],
+  "computer.agentCursor": ["计算机代理光标", "在代理指向、点击和拖动处显示一个独立的动画光标（绝不移动你的指针；截图时不显示）。对下一次桌面会话生效"],
+  "browser.relayBrowser": ["浏览器中继所用浏览器", "`omp browser-relay install` 注册扩展、`omp browser-relay chill` 重启的浏览器。Auto 在已安装 Google Chrome 时选它，否则选找到的第一个受支持浏览器；指定的浏览器未安装时会报错，不会用其它浏览器替代。"],
+  "mcp.namespaceThreshold": ["MCP 命名空间阈值", "当 MCP 服务器的工具数超过此值时，将其呈现为一个命名空间——一个 eval 全局变量与一个 mcp-<server> bash 命令——并按共享名称前缀（auth_*、cloud_*）对工具分组；0 禁用"],
+  "spotlight.model": ["Spotlight 模型", "Spotlight 使用的排序模型。自定义端点请在其 spotlight.model 中设置模型 ID。"],
+  "dev.perfSampling": ["后台 CPU 采样", "代理运行期间，以随机间隔对每个线程做 5-20 秒的 CPU 性能剖析；守护进程会将 CPU 热点与事件循环卡顿汇总到 agent 目录下的 perf/perf.db"]
 }

@@ -86,7 +86,7 @@ export class ChromePatch {
 		this.#captureFile = path;
 	}
 
-	apply(translator: Translator, isActive: () => boolean, capture: boolean): ChromePatchStats {
+	apply(translator: Translator, isActive: () => boolean, capture: () => boolean): ChromePatchStats {
 		const Text = this.#textClass;
 		if (!Text?.prototype) return { active: false };
 		if (Text.prototype[MARKER]) return { active: true };
@@ -113,7 +113,7 @@ export class ChromePatch {
 				const next = lines.map(line => {
 					const zh = translator.line(line);
 					if (zh !== line) changed = true;
-					else if (capture) {
+					else if (capture()) {
 						const plain = stripAnsi(line).trim();
 						if (looksLikeUiText(plain)) captureSink(plain);
 					}

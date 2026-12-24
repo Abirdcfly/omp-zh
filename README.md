@@ -8,16 +8,19 @@
 
 | 区域 | 覆盖情况 | 生效方式 |
 | --- | --- | --- |
-| 设置面板 | **19.x（19.4.9）：522/522 条设置项、63 个分组、198 条选项词表（运行时命中 670+ 处选项）**；18.x：462/462 条设置项，另含 10 个标签页名与 10 条导语（19.x 标签页名/导语见已知边界） | 改写 `config/registry` 的 `ui` 元数据与 `settings-defs` 的 `TAB_GROUPS`（18.x 还有 `TAB_METADATA` / `TAB_LEADS`） |
-| 斜杠命令 | 89 个顶层命令 + 130 个子命令说明 | 改写 `BUILTIN_SLASH_COMMANDS_INTERNAL` 的 spec 描述 |
+| 设置面板 | **19.x（19.8.12）：548/548 条设置项、64 个分组、359 条选项词表**；18.x：462/462 条设置项，另含 10 个标签页名与 10 条导语（19.x 标签页名/导语见已知边界） | 改写 `config/registry` 的 `ui` 元数据与 `settings-defs` 的 `TAB_GROUPS`（18.x 还有 `TAB_METADATA` / `TAB_LEADS`） |
+| 斜杠命令 | 97 个顶层命令 + 178 个子命令说明 | 改写 `BUILTIN_SLASH_COMMANDS_INTERNAL` 的 spec 描述 |
 | 补全 / 内联提示 | 技能命令、扩展命令、状态文案 | 包裹 `addAutocompleteProvider`，只翻译说明字段 |
 | 界面文案 | 对话框、命令报告、提示卡、警告行 | 包裹 `Text` 原型的 `describe()` / `render()` |
 | 助手正文 | **不翻译** | 正文走 Markdown 节点，不经过 `Text`，因此不会被误译 |
+
+在 omp `/settings` 的插件设置里打开「缺词收集」与 `/zh-cn capture on` 等价；插件启动时会合并 `omp-plugins.lock.json` 中的插件设置（优先于 `omp-zh.json`），两处都能切换下一步收集的开关。
 
 已知边界（上游没有对应接口，无法从插件侧改写）：
 
 - 状态栏、footer / header 的自定义渲染（交互与 RPC 模式下 `setFooter` / `setHeader` 是空操作）；
 - 19.x 起设置面板的标签页名与导语内联在未导出模块（`ui/overlays/settings/pages.ts`）中，插件侧拿不到引用，标签页名保持英文；设置条目、分组、选项仍是中文；
+- 19.8.x 起 `pi-tui` 改为响应式 JSX 渲染，根包不再导出旧的 `Text` 组件；界面文案补丁（含缺词收集）在 19.8.x 上无法接管，对话框、命令报告等保持英文；
 - 帮助正文、模型输出、工具原始输出（这些属于内容而非界面文案）。
 
 ## 环境要求

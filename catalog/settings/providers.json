@@ -55,5 +55,17 @@
   "usage.refreshInterval": ["用量刷新", "omp 多久轮询一次供应商用量端点，用于状态行配额与账户排名。关闭：无后台轮询，用量来自响应头、/usage 与重置；授权代理按自身计划轮询"],
   "exa.searchMode": ["Exa 搜索模式", "使用 API 密钥时 Exa 的搜索方式"],
   "speech.cloud": ["云端语音发声", "通过配置的云端语音模型发声（modelRoles.speech 中的 openai-speech/xai-tts 及其回退），把每个语音段发送到该端点。关闭时发声保持在本地 Phonon"],
-  "live.sleepPrevention": ["直播防休眠", "在整个已连接的直播通话期间保持机器清醒，包括收听间隙与轮次之间；手动锁定仍有效"]
+  "live.sleepPrevention": ["直播防休眠", "在整个已连接的直播通话期间保持机器清醒，包括收听间隙与轮次之间；手动锁定仍有效"],
+  "providers.anthropic.dumpRefusals": ["保存被拒请求", "Claude 拒绝请求时，把请求以及拒绝前流式返回的回复保存到 ~/.omp/logs/http-400-requests/（保留 7 天，总计 64 MB）；错误信息中会给出文件名"],
+  "providers.deltaTunnel": ["增量隧道", "通过每个会话一条 WebSocket 发送 omp pass 与 auth-gateway 请求，只上传自上次请求以来的变更；服务器拒绝时回退到 HTTP"],
+  "providers.geminiStreamToolArguments": ["Gemini 流式工具参数", "在 Gemini 3+ 生成工具调用参数时流式传输（Vertex AI、Google AI Ultra）。长调用会显示进度而不是无声的流，但格式错误导致的失败会多得多"],
+  "providers.webSearchProviderChoice": ["模型选择搜索引擎", "让模型在每次请求时从你的网页搜索链中挑选一个引擎。被选中的引擎不会回退到链中的其余引擎。"],
+  "live.provider": ["直播语音供应商", "运行实时语音通话的服务；live.endpoint 会覆盖此项"],
+  "live.model": ["直播语音模型", "Stencil Cloud 上实时通话使用的语音模型；Codex 与自定义实时端点使用各自的模型"],
+  "live.inputDevice": ["直播语音麦克风", "本机上实时语音会话使用的麦克风（按设备 ID）；留空使用系统默认"],
+  "live.outputDevice": ["直播语音扬声器", "本机上实时语音会话使用的扬声器（按设备 ID）；留空使用系统默认"],
+  "live.echoCancellation": ["直播语音回声消除", "从本机麦克风中移除通话自身的声音，这样不带耳机也能用扬声器"],
+  "live.noiseSuppression": ["直播语音降噪", "实时通话时抑制本机麦克风中的持续背景噪声"],
+  "live.autoGain": ["直播语音自动增益", "实时通话时自动调整本机麦克风的音量"],
+  "live.idleStopMinutes": ["直播语音空闲结束", "音频运行在本机或 Tern 查看器上的实时通话，在这么多分钟没有语音或代理工作后结束（静音通话仍按分钟计费）；0 表示保持通话直到你手动结束"]
 }

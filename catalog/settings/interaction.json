@@ -71,5 +71,8 @@
   "magicKeywords.jevify": ["jevify 关键词", "允许单独输入 jevify：追加其隐藏的批量判定分类提示"],
   "pty.notify": ["控制台通知", "交互式控制台（bash 的 pty）等待你输入时通知"],
   "tools.approvalKeys": ["审批按键", "能够回答审批提示的按键。严格模式忽略 Enter，并把方向键留给编辑器：习惯性按 Enter 不会批准、拒绝，也不会发送写了一半的草稿；用点击或审批键（Ctrl+Enter）批准，Esc 拒绝"],
-  "toolInterceptor.enabled": ["工具拦截器", "在提示审批前，拦截符合拦截器模式或判定问题的工具调用"]
+  "toolInterceptor.enabled": ["工具拦截器", "在提示审批前，拦截符合拦截器模式或判定问题的工具调用"],
+  "steeringTarget": ["引导目标", "代理工作时按 Enter 的行为：steer 把消息发送给代理；aside 立即以代理的口吻从每次运行一个的侧边对话回答，并且只在有必须执行的请求时才引导代理"],
+  "composer.predictionTimeoutMs": ["预测超时", "等待预测的时间；届时仍未到达的预测不再显示。在预测经常超时的慢速供应商上可调高"],
+  "paste.autoFileThreshold": ["大段粘贴自动转文件", "超过此行的粘贴会跳过“大段粘贴”菜单，直接保存为 local:// 文件。0 禁用自动保存。"]
 }
