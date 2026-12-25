@@ -34,6 +34,8 @@ def load_patch_tool():
 
 
 def main() -> None:
+    # 禁用字节码缓存，避免 importlib 编译 patch-omp.py 时留下 __pycache__。
+    sys.dont_write_bytecode = True
     pt = load_patch_tool()
     pkg_dir = pt.locate_pkg()
     argv = sys.argv[1:]
