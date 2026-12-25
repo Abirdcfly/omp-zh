@@ -1,0 +1,19 @@
+{
+  "area": "plugins",
+  "note": "插件/市场选择器与设置浮层。",
+  "entries": [
+    { "from": "label:\"No plugins available\"", "to": "label:\"没有可用插件\"" },
+    { "from": "description:\"Enable or disable this plugin; running sessions keep it until restart\"", "to": "description:\"启用或停用此插件；运行中的会话会保留到重启。\"" },
+    { "from": "description:\"Enable or disable this marketplace plugin; running sessions keep it until restart\"", "to": "description:\"启用或停用此市场插件；运行中的会话会保留到重启。\"" },
+    { "from": "lead:\"Loading installed plugins\\u2026\"", "to": "lead:\"正在加载已安装插件…\"" },
+    { "from": "t:\"No plugins installed\"", "to": "t:\"未安装插件\"" },
+    { "from": "t:\"Install npm plugins:        omp plugin install <package>\"", "to": "t:\"安装 npm 插件：        omp plugin install <package>\"" },
+    { "from": "t:\"Install marketplace plugins: omp plugin install <name>@<marketplace>\"", "to": "t:\"安装市场插件：omp plugin install <name>@<marketplace>\"" },
+    { "from": "`Select value for ${r}`", "to": "`为 ${r} 选择值`" },
+    { "from": " to edit \\xB7 ", "to": " 编辑 · " },
+    { "from": " to go back`", "to": " 返回`" },
+    { "from": "`install path  ${", "to": "`安装路径  ${" },
+    { "from": "`installed at  ${", "to": "`安装于  ${" },
+    { "from": "`last updated  ${", "to": "`最近更新  ${" }
+  ]
+}

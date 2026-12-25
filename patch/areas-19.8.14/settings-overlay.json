@@ -1,0 +1,18 @@
+{
+  "area": "settings-overlay",
+  "note": "设置浮层外壳（标题、预览、供应商上限、JSON 校验提示）。pages.ts 的标签页/导语见 settings-tabs。",
+  "entries": [
+    { "from": "title:\"Settings\"", "to": "title:\"设置\"" },
+    { "from": "t:\"(preview not available)\"", "to": "t:\"（暂无预览）\"" },
+    { "from": "label:\"Clear all limits\"", "to": "label:\"清除全部上限\"" },
+    { "from": "`Plan limit: ${", "to": "`套餐上限：${" },
+    { "from": "`Limit: ${", "to": "`上限：${" },
+    { "from": " (plan limit)`", "to": "（套餐上限）`" },
+    { "from": "`The plan allows at most ${w} concurrent request${w===1?\"\":\"s\"}.`", "to": "`套餐最多允许 ${w} 个并发请求。`" },
+    { "from": "`Enter a positive number up to the plan limit of ${g}. Decimals round down. Clear the field to use the plan limit.`", "to": "`输入一个正整数，不得超过套餐上限 ${g}。小数向下取整。清空字段以使用套餐上限。`" },
+    { "from": "`Max In-Flight Requests: ${", "to": "`最大并发请求数：${" },
+    { "from": "void 0?\"Unlimited\":", "to": "void 0?\"不限制\":" },
+    { "from": "`Invalid array JSON for ${oe}`", "to": "`${oe} 的数组 JSON 无效`" },
+    { "from": "`Invalid record JSON for ${oe}`", "to": "`${oe} 的 JSON 记录无效`" }
+  ]
+}

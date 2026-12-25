@@ -1,0 +1,9 @@
+{
+  "area": "welcome",
+  "note": "欢迎页与更新提示。",
+  "entries": [
+    { "from": "t:\" next launch\"", "to": "t:\" 下次启动\"" },
+    { "from": " next launch`", "to": " 下次启动`" },
+    { "from": "\"updating\\u2026\"", "to": "\"更新中…\"" }
+  ]
+}

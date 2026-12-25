@@ -1,0 +1,20 @@
+{
+  "area": "dock",
+  "note": "底部 dock：任务/队列/子代理/模型托盘等控件文案。",
+  "entries": [
+    { "from": "label:\"Show job details\"", "to": "label:\"查看任务详情\"" },
+    { "from": "label:\"Cancel job\"", "to": "label:\"取消任务\"" },
+    { "from": "label:\"Show console\"", "to": "label:\"显示控制台\"" },
+    { "from": "label:\"Force kill\"", "to": "label:\"强制终止\"" },
+    { "from": "label:\"Switch model\"", "to": "label:\"切换模型\"" },
+    { "from": "t:\"failed\"", "to": "t:\"失败\"" },
+    { "from": "t:\"TODO\"", "to": "t:\"待办\"" },
+    { "from": "\"1 command output\"", "to": "\"1 条命令输出\"" },
+    { "from": " command outputs`", "to": " 条命令输出`" },
+    { "from": "`Edit  ${", "to": "`编辑  ${" },
+    { "from": "\"... (widget truncated)\"", "to": "\"…（小组件已截断）\"" },
+    { "from": "`No agents running \\xB7 ${e.inSession} in this session`", "to": "`无代理在运行 · 本次会话 ${e.inSession} 个`" },
+    { "from": "\"\\u2026 show less\"", "to": "\"… 收起\"" },
+    { "from": "`\\u2026 ${r.length-u.items} more \\u2014 expand`", "to": "`… 还有 ${r.length-u.items} 项 · 展开`" }
+  ]
+}

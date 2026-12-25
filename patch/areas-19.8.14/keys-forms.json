@@ -1,0 +1,14 @@
+{
+  "area": "keys-forms",
+  "note": "快捷键帮助分组与 HTML 表单浮层。",
+  "entries": [
+    { "from": "title:\"Navigation\"", "to": "title:\"导航\"" },
+    { "from": "title:\"Editing\"", "to": "title:\"编辑\"" },
+    { "from": "title:\"Other\"", "to": "title:\"其他\"" },
+    { "from": "t:\"Other\\u2026\"", "to": "t:\"其他…\"" },
+    { "from": "t:\"\\u2713 Other: \"", "to": "t:\"✓ 其他: \"" },
+    { "from": "label:\"Cancel\"", "to": "label:\"取消\"" },
+    { "from": "t:\"Answered \"", "to": "t:\"已回答 \"" },
+    { "from": "t:\"Not answered yet\"", "to": "t:\"尚未回答\"" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "area": "status",
+  "note": "状态栏段与 composer 事实行。Prewalk→预走、Precise→精确、Plan→计划沿用插件词表；Vibe/btw/LIVE 为产品名或徽标，保持原文。",
+  "entries": [
+    { "from": "t:\"Plan\"", "to": "t:\"计划\"" },
+    { "from": "t:\"Precise\"", "to": "t:\"精确\"" },
+    { "from": "t:\"Prewalk\"", "to": "t:\"预走\"" },
+    { "from": "`Session cost ${", "to": "`会话成本 ${" },
+    { "from": "`Auto-compact at ${", "to": "`自动压缩阈值 ${" },
+    { "from": "`Compaction summary starts at ${", "to": "`压缩摘要开始于 ${" },
+    { "from": "`Session tree: ${", "to": "`会话树：${" },
+    { "from": "Open /tree to move between branches`", "to": "打开 /tree 在分支间移动`" },
+    { "from": " on send${", "to": " 发送时${" },
+    { "from": " at start or click to cancel", "to": " 在开头或点击取消" }
+  ]
+}

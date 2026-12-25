@@ -1,0 +1,20 @@
+{
+  "area": "composer-shapes",
+  "note": "输入区形态（composer shapes）的标签与描述。插件词表未覆盖这些选项，由补丁接管。",
+  "entries": [
+    { "from": "label:\"Rounded Box\"", "to": "label:\"圆角框\"" },
+    { "from": "description:\"Status line embedded in top border, compact 2-line prompt\"", "to": "description:\"状态行嵌入顶边框，紧凑两行提示\"" },
+    { "from": "label:\"Status Band (Default)\"", "to": "label:\"状态带（默认）\"" },
+    { "from": "description:\"Flush soft-capped status band above a curved prompt, no frame\"", "to": "description:\"齐边软帽状态带位于弧形提示上方，无边框\"" },
+    { "from": "description:\"Full-width horizontal rules above and below, status line at bottom\"", "to": "description:\"上下全宽水平线，状态行在底部\"" },
+    { "from": "description:\"Framed horizontal rules with status line at bottom\"", "to": "description:\"带框水平线，状态行在底部\"" },
+    { "from": "label:\"Borderless\"", "to": "label:\"无边框\"" },
+    { "from": "description:\"Clean prompt glyph with status line at bottom, no box borders\"", "to": "description:\"简洁提示字形，状态行在底部，无框线\"" },
+    { "from": "label:\"Top Rule Dock\"", "to": "label:\"顶线坞\"" },
+    { "from": "description:\"Single top rule with status docked onto it and below\"", "to": "description:\"单条顶线，状态停靠其上与其下\"" },
+    { "from": "label:\"Compact Field\"", "to": "label:\"紧凑字段\"" },
+    { "from": "description:\"Filled one-row field with accent end caps\"", "to": "description:\"填充式单行字段，强调色端帽\"" },
+    { "from": "label:\"Accent Rail\"", "to": "label:\"强调轨\"" },
+    { "from": "description:\"Filled one-row field anchored by a single accent rail\"", "to": "description:\"填充式单行字段，单条强调轨锚定\"" }
+  ]
+}

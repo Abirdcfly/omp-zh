@@ -1,0 +1,422 @@
+{
+ "area": "tier3",
+ "note": "快捷键帮助与第三梯队 UI 区域（config/keybindings、cleanse 等）汉化词表草稿",
+ "entries": [
+  {
+   "from": "description:\"Interrupt current operation\"",
+   "to": "description:\"中断当前操作\""
+  },
+  {
+   "from": "description:\"Clear screen or cancel\"",
+   "to": "description:\"清屏或取消\""
+  },
+  {
+   "from": "description:\"Exit application\"",
+   "to": "description:\"退出应用\""
+  },
+  {
+   "from": "description:\"Suspend application\"",
+   "to": "description:\"挂起应用\""
+  },
+  {
+   "from": "description:\"Reset terminal display\"",
+   "to": "description:\"重置终端显示\""
+  },
+  {
+   "from": "description:\"Cycle thinking level\"",
+   "to": "description:\"循环切换思考强度\""
+  },
+  {
+   "from": "description:\"Toggle thinking mode\"",
+   "to": "description:\"切换思考模式\""
+  },
+  {
+   "from": "description:\"Cycle to next model\"",
+   "to": "description:\"切换到下一个模型\""
+  },
+  {
+   "from": "description:\"Cycle to previous model\"",
+   "to": "description:\"切换到上一个模型\""
+  },
+  {
+   "from": "description:\"Select model\"",
+   "to": "description:\"选择模型\""
+  },
+  {
+   "from": "description:\"Select temporary model for current session\"",
+   "to": "description:\"为当前会话选择临时模型\""
+  },
+  {
+   "from": "description:\"Expand tools\"",
+   "to": "description:\"展开工具\""
+  },
+  {
+   "from": "description:\"Cycle tool activity: detailed, concise, hidden\"",
+   "to": "description:\"循环切换工具活动显示：详细、简洁、隐藏\""
+  },
+  {
+   "from": "description:\"Hide or show a pending ask dialog\"",
+   "to": "description:\"隐藏或显示待处理的询问对话框\""
+  },
+  {
+   "from": "description:\"Add or edit a note on the highlighted ask option\"",
+   "to": "description:\"在高亮的询问选项上添加或编辑备注\""
+  },
+  {
+   "from": "description:\"Approve a pending tool call\"",
+   "to": "description:\"批准待处理的工具调用\""
+  },
+  {
+   "from": "description:\"Open external editor\"",
+   "to": "description:\"打开外部编辑器\""
+  },
+  {
+   "from": "description:\"Open a local:// file in external editor\"",
+   "to": "description:\"在外部编辑器中打开 local:// 文件\""
+  },
+  {
+   "from": "description:\"Send follow-up message\"",
+   "to": "description:\"发送后续消息\""
+  },
+  {
+   "from": "description:\"Retry last failed assistant turn, or abort and retry the request in flight\"",
+   "to": "description:\"重试上一个失败的助手轮次，或中止并重试进行中的请求\""
+  },
+  {
+   "from": "description:\"Dequeue message\"",
+   "to": "description:\"将消息出队\""
+  },
+  {
+   "from": "description:\"Send a /btw answer's steering prompt to the main session\"",
+   "to": "description:\"将 /btw 回答的引导提示词发送到主会话\""
+  },
+  {
+   "from": "description:\"Fold or expand the latest aside or /btw note\"",
+   "to": "description:\"折叠或展开最近的插话或 /btw 备注\""
+  },
+  {
+   "from": "description:\"Paste image or text from clipboard\"",
+   "to": "description:\"从剪贴板粘贴图像或文本\""
+  },
+  {
+   "from": "description:\"Paste text from clipboard as raw text (no collapse)\"",
+   "to": "description:\"将剪贴板文本以原始文本形式粘贴（不折叠）\""
+  },
+  {
+   "from": "description:\"Copy prompt\"",
+   "to": "description:\"复制提示词\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript up a page\"",
+   "to": "description:\"将全屏对话记录向上滚动一页\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript down a page\"",
+   "to": "description:\"将全屏对话记录向下滚动一页\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript up half a page\"",
+   "to": "description:\"将全屏对话记录向上滚动半页\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript down half a page\"",
+   "to": "description:\"将全屏对话记录向下滚动半页\""
+  },
+  {
+   "from": "description:\"Scroll to the previous user prompt\"",
+   "to": "description:\"滚动到上一条用户提示词\""
+  },
+  {
+   "from": "description:\"Scroll to the next user prompt\"",
+   "to": "description:\"滚动到下一条用户提示词\""
+  },
+  {
+   "from": "description:\"Find text in the fullscreen transcript\"",
+   "to": "description:\"在全屏对话记录中查找文本\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection left\"",
+   "to": "description:\"向左扩展全屏选区\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection right\"",
+   "to": "description:\"向右扩展全屏选区\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection up\"",
+   "to": "description:\"向上扩展全屏选区\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection down\"",
+   "to": "description:\"向下扩展全屏选区\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection to line start\"",
+   "to": "description:\"将全屏选区扩展至行首\""
+  },
+  {
+   "from": "description:\"Extend the fullscreen selection to line end\"",
+   "to": "description:\"将全屏选区扩展至行尾\""
+  },
+  {
+   "from": "description:\"Clear the fullscreen selection\"",
+   "to": "description:\"清除全屏选区\""
+  },
+  {
+   "from": "description:\"Copy selected fullscreen transcript text\"",
+   "to": "description:\"复制所选的全屏对话记录文本\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript up one line\"",
+   "to": "description:\"将全屏对话记录向上滚动一行\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript down one line\"",
+   "to": "description:\"将全屏对话记录向下滚动一行\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript to its start\"",
+   "to": "description:\"将全屏对话记录滚动到开头\""
+  },
+  {
+   "from": "description:\"Scroll the fullscreen transcript to its end and follow new output\"",
+   "to": "description:\"将全屏对话记录滚动到末尾并跟随新输出\""
+  },
+  {
+   "from": "description:\"Create new session\"",
+   "to": "description:\"新建会话\""
+  },
+  {
+   "from": "description:\"Show session tree\"",
+   "to": "description:\"显示会话树\""
+  },
+  {
+   "from": "description:\"Fork session\"",
+   "to": "description:\"派生会话\""
+  },
+  {
+   "from": "description:\"Resume session\"",
+   "to": "description:\"恢复会话\""
+  },
+  {
+   "from": "description:\"Open the agent hub\"",
+   "to": "description:\"打开代理中心\""
+  },
+  {
+   "from": "description:\"Toggle session path display\"",
+   "to": "description:\"切换会话路径显示\""
+  },
+  {
+   "from": "description:\"Toggle session sort order\"",
+   "to": "description:\"切换会话排序\""
+  },
+  {
+   "from": "description:\"Rename session\"",
+   "to": "description:\"重命名会话\""
+  },
+  {
+   "from": "description:\"Delete session\"",
+   "to": "description:\"删除会话\""
+  },
+  {
+   "from": "description:\"Delete session (non-invasive)\"",
+   "to": "description:\"删除会话（非侵入式）\""
+  },
+  {
+   "from": "description:\"Pin the selected session in the resume picker\"",
+   "to": "description:\"在恢复选择器中置顶选中的会话\""
+  },
+  {
+   "from": "description:\"Unpin the selected session in the resume picker\"",
+   "to": "description:\"在恢复选择器中取消置顶选中的会话\""
+  },
+  {
+   "from": "description:\"Show or fold the sessions rewinds, edits and retries forked from the selected one in the resume picker\"",
+   "to": "description:\"在恢复选择器中显示或折叠由选中会话派生的回溯、编辑和重试会话\""
+  },
+  {
+   "from": "description:\"Jump to the previous branch in /tree\"",
+   "to": "description:\"跳转到 /tree 中的上一个分支\""
+  },
+  {
+   "from": "description:\"Jump to the next branch in /tree\"",
+   "to": "description:\"跳转到 /tree 中的下一个分支\""
+  },
+  {
+   "from": "description:\"Swap /tree between its branch graph and its entry list\"",
+   "to": "description:\"在 /tree 的分支图与条目列表之间切换\""
+  },
+  {
+   "from": "description:\"Toggle plan mode\"",
+   "to": "description:\"切换计划模式\""
+  },
+  {
+   "from": "description:\"Search history\"",
+   "to": "description:\"搜索历史\""
+  },
+  {
+   "from": "description:\"Pick an extension link on screen by its hint tag\"",
+   "to": "description:\"通过提示标签选择屏幕上的扩展链接\""
+  },
+  {
+   "from": "description:\"Hold to record speech-to-text\"",
+   "to": "description:\"按住以录制语音转文字\""
+  },
+  {
+   "from": "description:\"Toggle speech-to-text recording\"",
+   "to": "description:\"切换语音转文字录制\""
+  },
+  {
+   "from": "description:\"Start or stop live voice mode (/live)\"",
+   "to": "description:\"启动或停止实时语音模式（/live）\""
+  },
+  {
+   "from": "description:\"Select all text\"",
+   "to": "description:\"全选文本\""
+  },
+  {
+   "from": "description:\"Move cursor up\"",
+   "to": "description:\"光标上移\""
+  },
+  {
+   "from": "description:\"Move cursor down\"",
+   "to": "description:\"光标下移\""
+  },
+  {
+   "from": "description:\"Move cursor left\"",
+   "to": "description:\"光标左移\""
+  },
+  {
+   "from": "description:\"Move cursor right\"",
+   "to": "description:\"光标右移\""
+  },
+  {
+   "from": "description:\"Move cursor word left\"",
+   "to": "description:\"光标按词左移\""
+  },
+  {
+   "from": "description:\"Move cursor word right\"",
+   "to": "description:\"光标按词右移\""
+  },
+  {
+   "from": "description:\"Move to line start\"",
+   "to": "description:\"移动到行首\""
+  },
+  {
+   "from": "description:\"Move to line end\"",
+   "to": "description:\"移动到行尾\""
+  },
+  {
+   "from": "description:\"Jump forward to character\"",
+   "to": "description:\"向前跳到字符\""
+  },
+  {
+   "from": "description:\"Jump backward to character\"",
+   "to": "description:\"向后跳到字符\""
+  },
+  {
+   "from": "description:\"Page up\"",
+   "to": "description:\"向上翻页\""
+  },
+  {
+   "from": "description:\"Page down\"",
+   "to": "description:\"向下翻页\""
+  },
+  {
+   "from": "description:\"Delete character backward\"",
+   "to": "description:\"向后删除字符\""
+  },
+  {
+   "from": "description:\"Delete character forward\"",
+   "to": "description:\"向前删除字符\""
+  },
+  {
+   "from": "description:\"Delete word backward\"",
+   "to": "description:\"向后删除词\""
+  },
+  {
+   "from": "description:\"Delete word forward\"",
+   "to": "description:\"向前删除词\""
+  },
+  {
+   "from": "description:\"Delete to line start\"",
+   "to": "description:\"删除到行首\""
+  },
+  {
+   "from": "description:\"Delete to line end\"",
+   "to": "description:\"删除到行尾\""
+  },
+  {
+   "from": "description:\"Yank\"",
+   "to": "description:\"粘贴\""
+  },
+  {
+   "from": "description:\"Yank pop\"",
+   "to": "description:\"粘贴循环\""
+  },
+  {
+   "from": "description:\"Redo in the prompt editor\"",
+   "to": "description:\"在输入区编辑器中重做\""
+  },
+  {
+   "from": "description:\"Show spelling replacements\"",
+   "to": "description:\"显示拼写替换建议\""
+  },
+  {
+   "from": "description:\"Insert newline\"",
+   "to": "description:\"插入换行\""
+  },
+  {
+   "from": "description:\"Submit input\"",
+   "to": "description:\"提交输入\""
+  },
+  {
+   "from": "description:\"Tab / autocomplete\"",
+   "to": "description:\"Tab / 自动补全\""
+  },
+  {
+   "from": "description:\"Copy selection\"",
+   "to": "description:\"复制选区\""
+  },
+  {
+   "from": "description:\"Move selection up\"",
+   "to": "description:\"选区上移\""
+  },
+  {
+   "from": "description:\"Move selection down\"",
+   "to": "description:\"选区下移\""
+  },
+  {
+   "from": "description:\"Selection page up\"",
+   "to": "description:\"选区向上翻页\""
+  },
+  {
+   "from": "description:\"Selection page down\"",
+   "to": "description:\"选区向下翻页\""
+  },
+  {
+   "from": "description:\"Confirm selection\"",
+   "to": "description:\"确认选择\""
+  },
+  {
+   "from": "description:\"Cancel selection\"",
+   "to": "description:\"取消选择\""
+  },
+  {
+   "from": "label:\"Describe what to fix\\u2026\"",
+   "to": "label:\"描述要修复的内容…\""
+  },
+  {
+   "from": "description:\"A discovery agent figures out the command to run\"",
+   "to": "description:\"发现代理会确定要运行的命令\""
+  },
+  {
+   "from": "`Run all ${e.length} discovered checker${e.length===1?\"\":\"s\"}`",
+   "to": "`运行全部 ${e.length} 个已发现的检查器`"
+  },
+  {
+   "from": "`custom checker ${a+1}`",
+   "to": "`自定义检查器 ${a+1}`"
+  }
+ ]
+}

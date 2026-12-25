@@ -1,0 +1,29 @@
+{
+  "area": "session",
+  "note": "会话层：上下文用量分解、文本工具同意对话框、 redeem 同意项等。内部事件标签（user-force 等 kebab-case）与 compaction 选项描述（插件覆盖）不在此列。",
+  "entries": [
+    { "from": "label:\"Not now\"", "to": "label:\"暂不\"" },
+    { "from": "description:\"Do not redeem; ask again next time.\"", "to": "description:\"不兑换；下次再询问。\"" },
+    { "from": "label:\"Redeem once\"", "to": "label:\"兑换一次\"" },
+    { "from": "description:\"Redeem now without changing settings.\"", "to": "description:\"现在兑换，不更改设置。\"" },
+    { "from": "label:\"Always redeem\"", "to": "label:\"始终兑换\"" },
+    { "from": "label:\"Never redeem\"", "to": "label:\"从不兑换\"" },
+    { "from": "label:\"System prompt\"", "to": "label:\"系统提示词\"" },
+    { "from": "label:\"System tools\"", "to": "label:\"系统工具\"" },
+    { "from": "label:\"System context\"", "to": "label:\"系统上下文\"" },
+    { "from": "label:\"Instruction files\"", "to": "label:\"指令文件\"" },
+    { "from": "label:\"Skills\"", "to": "label:\"技能\"" },
+    { "from": "label:\"Messages\"", "to": "label:\"消息\"" },
+    { "from": "label:\"System Prompt\"", "to": "label:\"系统提示词\"" },
+    { "from": "label:\"Instruction Files\"", "to": "label:\"指令文件\"" },
+    { "from": "label:\"Built-in Tools\"", "to": "label:\"内置工具\"" },
+    { "from": "label:\"Custom Tools\"", "to": "label:\"自定义工具\"" },
+    { "from": "label:\"User / Developer Messages\"", "to": "label:\"用户/开发者消息\"" },
+    { "from": "label:\"Assistant Messages\"", "to": "label:\"助手消息\"" },
+    { "from": "label:\"Assistant Thinking\"", "to": "label:\"助手思考\"" },
+    { "from": "label:\"Tool Calls\"", "to": "label:\"工具调用\"" },
+    { "from": "label:\"Tool Output\"", "to": "label:\"工具输出\"" },
+    { "from": "description:\"Refuse such calls; do not ask again this session.\"", "to": "description:\"拒绝此类调用；本会话不再询问。\"" },
+    { "from": "description:\"Saved for every session; undo with /text-tools off.\"", "to": "description:\"为所有会话保存；用 /text-tools off 撤销。\"" }
+  ]
+}

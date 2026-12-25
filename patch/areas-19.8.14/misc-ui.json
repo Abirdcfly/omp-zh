@@ -1,0 +1,23 @@
+{
+  "area": "misc-ui",
+  "note": "零散可见界面：ratchet 审批流、调试面板、秘密检测、编辑操作字幕、任务小组件、归档查看器、压缩协议。模型面向 schema、内部协议 token、产品名不收录。",
+  "entries": [
+    { "from": "description:\"Record this approval and continue\"", "to": "description:\"记录此次批准并继续\"" },
+    { "from": "label:\"Revise\"", "to": "label:\"修订\"" },
+    { "from": "description:\"Say what to change; nothing is recorded\"", "to": "description:\"说明要修改什么；不会记录任何内容\"" },
+    { "from": "label:\"Abort\"", "to": "label:\"中止\"" },
+    { "from": "title:\"Live provider requests\"", "to": "title:\"实时供应商请求\"" },
+    { "from": "t:\"No request yet: the next one it sends shows here.\"", "to": "t:\"尚无请求：它发出的下一个请求会显示在这里。\"" },
+    { "from": "label:\"URL password\"", "to": "label:\"URL 密码\"" },
+    { "from": "label:\"High-entropy token\"", "to": "label:\"高熵令牌\"" },
+    { "from": "caption:\"Create\"", "to": "caption:\"创建\"" },
+    { "from": "caption:\"Update\"", "to": "caption:\"更新\"" },
+    { "from": "caption:\"Rename\"", "to": "caption:\"重命名\"" },
+    { "from": "caption:\"Delete\"", "to": "caption:\"删除\"" },
+    { "from": "label:\"lines\"", "to": "label:\"行\"" },
+    { "from": "label:\"lines/s\"", "to": "label:\"行/秒\"" },
+    { "from": "title:\"Transcript\"", "to": "title:\"对话记录\"" },
+    { "from": "label:\"Rewrite\"", "to": "label:\"重写\"" },
+    { "from": "label:\"Approve\"", "to": "label:\"批准\"" }
+  ]
+}

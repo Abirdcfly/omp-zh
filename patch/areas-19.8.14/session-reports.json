@@ -1,0 +1,906 @@
+{
+ "area": "session-reports",
+ "note": "会话/模式命令报告草稿：session/* 与 modes/controllers/* 的用户可见状态与错误报告（模板字符串）。",
+ "entries": [
+  {
+   "from": "Cannot ${e} while session maintenance or user work is still running",
+   "to": "无法${e}：会话维护或用户工作仍在进行。"
+  },
+  {
+   "from": "Cannot ${e} while vibe mode is active. Exit vibe mode first.",
+   "to": "无法${e}：vibe 模式处于活动状态。请先退出 vibe 模式。"
+  },
+  {
+   "from": "`Prewalk: failed to update the todo tool: ${",
+   "to": "`Prewalk：待办工具更新失败：${"
+  },
+  {
+   "from": "`Failed to apply external thinking: ${",
+   "to": "`应用外部思考失败：${"
+  },
+  {
+   "from": "`Post-turn maintenance failed: ${",
+   "to": "`轮次后维护失败：${"
+  },
+  {
+   "from": "Full output: ${",
+   "to": "完整输出：${"
+  },
+  {
+   "from": "Scheduled prompt #${e.id} for ${Oni(e.dueAt,t)} (in ${Mni(e.dueAt-t)}).",
+   "to": "已计划提示词 #${e.id}：${Oni(e.dueAt,t)}（还有 ${Mni(e.dueAt-t)}）。"
+  },
+  {
+   "from": "Scheduled prompt #${e.id} was not sent: ${Et(o).message}",
+   "to": "已计划提示词 #${e.id} 未发送：${Et(o).message}"
+  },
+  {
+   "from": "Scheduled prompt #${e.id} failed: ${Et(o).message}",
+   "to": "已计划提示词 #${e.id} 失败：${Et(o).message}"
+  },
+  {
+   "from": " is unavailable in this session.`",
+   "to": " 在此会话中不可用。`"
+  },
+  {
+   "from": " enabled for this session.`",
+   "to": " 已在此会话中启用。`"
+  },
+  {
+   "from": "No API key found for \"${a.provider}\"",
+   "to": "未找到 \"${a.provider}\" 的 API 密钥"
+  },
+  {
+   "from": "No API key found for \"${e.provider}\"",
+   "to": "未找到 \"${e.provider}\" 的 API 密钥"
+  },
+  {
+   "from": "No API key found for ${u.provider}.\n\nUse /login, set an API key environment variable, or create ${Ss()}",
+   "to": "未找到 ${u.provider} 的 API 密钥。\n\n请使用 /login、设置 API 密钥环境变量，或创建 ${Ss()}"
+  },
+  {
+   "from": "Could not restore model ${be[0]}. Using ${Pe.provider}/${Pe.id}",
+   "to": "无法恢复模型 ${be[0]}。改用 ${Pe.provider}/${Pe.id}"
+  },
+  {
+   "from": "Could not restore model ${be[0]}",
+   "to": "无法恢复模型 ${be[0]}"
+  },
+  {
+   "from": "Could not restore model ${e}",
+   "to": "无法恢复模型 ${e}"
+  },
+  {
+   "from": "Could not restore model ${en}",
+   "to": "无法恢复模型 ${en}"
+  },
+  {
+   "from": "Model ${r} does not support tools: false for ephemeral turns because its transport requires native tools.",
+   "to": "模型 ${r} 不支持在临时轮次中使用 tools: false，因为其传输层需要原生工具。"
+  },
+  {
+   "from": "Model ${r} cannot support tools: false with historical tool calls. Omit tools: false or start from tool-free history.",
+   "to": "模型 ${r} 无法在包含历史工具调用的情况下支持 tools: false。请省略 tools: false，或从不含工具的历史开始。"
+  },
+  {
+   "from": "Redeem now and set ${a} to yes.",
+   "to": "立即兑换，并将 ${a} 设为 yes。"
+  },
+  {
+   "from": "Do not redeem, and set ${a} to no.",
+   "to": "不兑换，并将 ${a} 设为 no。"
+  },
+  {
+   "from": "Spend a saved ${r} rate-limit reset?\n${d[0]}",
+   "to": "要使用已保存的 ${r} 限流重置吗？\n${d[0]}"
+  },
+  {
+   "from": "Spend ${t.length} saved ${r} rate-limit resets?\n${d.join(`\n`)}",
+   "to": "要使用 ${t.length} 个已保存的 ${r} 限流重置吗？\n${d.join(`\n`)}"
+  },
+  {
+   "from": "`Prewalk: could not restore ${",
+   "to": "`Prewalk：无法恢复 ${"
+  },
+  {
+   "from": "`Auto-prewalk: ${",
+   "to": "`自动预走：${"
+  },
+  {
+   "from": "; staying on the active model.`",
+   "to": "；继续使用当前模型。`"
+  },
+  {
+   "from": "`Auto-prewalk: could not switch to ${",
+   "to": "`自动预走：无法切换到 ${"
+  },
+  {
+   "from": "`Auto-prewalk: target ${Rnt} needs prewalk.auto: escalate; handing off to ${n} instead.`",
+   "to": "`自动预走：目标 ${Rnt} 需要 prewalk.auto: escalate；改为移交给 ${n}。`"
+  },
+  {
+   "from": "`Prewalk: target ${e.target.provider}/${e.target.id} already matches the active model and thinking level; nothing to switch.`",
+   "to": "`Prewalk：目标 ${e.target.provider}/${e.target.id} 已与当前模型和思考强度一致；无需切换。`"
+  },
+  {
+   "from": "`Prewalk: cancelled the switch to ${",
+   "to": "`Prewalk：已取消切换到 ${"
+  },
+  {
+   "from": "; the model or thinking level changed while it was switching.`",
+   "to": "；切换过程中模型或思考强度发生了变化。`"
+  },
+  {
+   "from": "Prewalk: switched to ${a.provider}/${a.id} after first ${s} call; your selection during the switch keeps the session here.",
+   "to": "Prewalk：在首次 ${s} 调用后已切换到 ${a.provider}/${a.id}；切换期间的选择会让会话留在这里。"
+  },
+  {
+   "from": "Prewalk: switched to ${a.provider}/${a.id} after first ${s} call.",
+   "to": "Prewalk：在首次 ${s} 调用后已切换到 ${a.provider}/${a.id}。"
+  },
+  {
+   "from": "`Prewalk: disarmed; staying on the active model instead of switching to ${",
+   "to": "`Prewalk：已解除预备；继续使用当前模型，而不切换到 ${"
+  },
+  {
+   "from": "`Prewalk: already armed for ${",
+   "to": "`Prewalk：已就绪，目标 ${"
+  },
+  {
+   "from": ", waiting for the first edit/write.`",
+   "to": "，等待首次编辑/写入。`"
+  },
+  {
+   "from": "`Prewalk: armed for ${",
+   "to": "`Prewalk：已就绪，目标 ${"
+  },
+  {
+   "from": " \\u2014 will switch at the first edit/write once the todo list exists.`",
+   "to": "——待办列表创建后，将在首次编辑/写入时切换。`"
+  },
+  {
+   "from": "`Plan autosaved to ${",
+   "to": "`计划已自动保存至 ${"
+  },
+  {
+   "from": "`Plan autosave failed: ${",
+   "to": "`计划自动保存失败：${"
+  },
+  {
+   "from": " Continuing with implementation.`",
+   "to": " 将继续执行实现。`"
+  },
+  {
+   "from": "`Plan-yolo: plan approved, switched to ${",
+   "to": "`Plan-yolo：计划已批准，已切换到 ${"
+  },
+  {
+   "from": " to implement \"${",
+   "to": " 以实现 \"${"
+  },
+  {
+   "from": "`Plan approved. Implementing now with ${",
+   "to": "`计划已批准。现在使用 ${"
+  },
+  {
+   "from": "remote compaction is unavailable for ${M.id}; trying the next preferred method",
+   "to": "${M.id} 的远程压缩不可用；尝试下一个首选方法"
+  },
+  {
+   "from": "remote compaction is unavailable for ${M.id}",
+   "to": "${M.id} 的远程压缩不可用"
+  },
+  {
+   "from": "${u[p]} compaction failed (${C.message}); trying the next preferred method",
+   "to": "${u[p]} 压缩失败（${C.message}）；尝试下一个首选方法"
+  },
+  {
+   "from": "${this.#R.id}'s provider strips image input",
+   "to": "${this.#R.id} 的供应商不支持图像输入"
+  },
+  {
+   "from": "${this.#R.id} is text-only",
+   "to": "${this.#R.id} 仅为纯文本模型"
+  },
+  {
+   "from": "`snapcompact needs a vision-capable model (${",
+   "to": "`snapcompact 需要支持视觉的模型（${"
+  },
+  {
+   "from": "Stopped automatic compaction recovery after ${X} attempts: the provider still requires a shorter history. Run /compact, /shake, or /new, or raise the provider's rebuild limit before retrying.",
+   "to": "已在 ${X} 次尝试后停止自动压缩恢复：供应商仍需要更短的历史。请运行 /compact、/shake 或 /new，或在重试前提高供应商的重建上限。"
+  },
+  {
+   "from": "Response hit the ${e.provider}/${e.model} output limit (${e.usage.output} tokens) and was truncated.",
+   "to": "响应触及 ${e.provider}/${e.model} 的输出限制（${e.usage.output} 个令牌），已被截断。"
+  },
+  {
+   "from": "Compaction requires usable credentials for ${e.provider}/${e.id}. Configure ${e.provider} credentials or assign an authenticated fallback role such as modelRoles.smol.",
+   "to": "压缩需要 ${e.provider}/${e.id} 的可用凭据。请配置 ${e.provider} 凭据，或指派已认证的备用角色（如 modelRoles.smol）。"
+  },
+  {
+   "from": "`Context overflow recovery failed: ${",
+   "to": "`上下文溢出恢复失败：${"
+  },
+  {
+   "from": "`Incomplete response recovery failed: ${",
+   "to": "`不完整响应恢复失败：${"
+  },
+  {
+   "from": "`Auto-compaction failed: ${",
+   "to": "`自动压缩失败：${"
+  },
+  {
+   "from": "smolscan: no API key available for ${s.provider}/${s.id}",
+   "to": "smolscan：${s.provider}/${s.id} 没有可用的 API 密钥"
+  },
+  {
+   "from": "Cannot move session to \"${f}\": another live omp process writes the session there. Nothing was moved.",
+   "to": "无法将会话移动至 \"${f}\"：另一个活动 omp 进程正在该处写入此会话。未移动任何内容。"
+  },
+  {
+   "from": "Cannot move session \"${f}\": the file now holds a different session. Nothing was moved.",
+   "to": "无法移动会话 \"${f}\"：该文件现在包含的是另一个会话。未移动任何内容。"
+  },
+  {
+   "from": "Cannot move session \"${this.#y}\": another live omp process writes it. Nothing was moved.",
+   "to": "无法移动会话 \"${this.#y}\"：另一个活动 omp 进程正在写入它。未移动任何内容。"
+  },
+  {
+   "from": "`Failed to move artifacts and rollback: ${",
+   "to": "`移动产物并回滚失败：${"
+  },
+  {
+   "from": "`Failed to move session file and rollback: ${",
+   "to": "`移动会话文件并回滚失败：${"
+  },
+  {
+   "from": "Cannot resume session \"${r}\": the session header is missing or malformed. The file was not modified.",
+   "to": "无法恢复会话 \"${r}\"：会话头缺失或格式错误。文件未被修改。"
+  },
+  {
+   "from": "Cannot resume session \"${r}\": the session file holds no entries. The file was not modified.",
+   "to": "无法恢复会话 \"${r}\"：会话文件中没有条目。文件未被修改。"
+  },
+  {
+   "from": "`Destination already exists: ${",
+   "to": "`目标已存在：${"
+  },
+  {
+   "from": "`Session directory is a symlink: ${",
+   "to": "`会话目录是符号链接：${"
+  },
+  {
+   "from": "`Unreadable session in ${m}`",
+   "to": "`${m} 中存在无法读取的会话`"
+  },
+  {
+   "from": "`Session directory contains files from different projects: ${m}`",
+   "to": "`会话目录 ${m} 包含来自不同项目的文件`"
+  },
+  {
+   "from": "`Changed during the move: ${e.file}; retry`",
+   "to": "`移动期间 ${e.file} 发生变更；请重试`"
+  },
+  {
+   "from": "`Incomplete session header write: ${o}`",
+   "to": "`会话头写入不完整：${o}`"
+  },
+  {
+   "from": "`Multiple session directories would land at ${g.to}`",
+   "to": "`多个会话目录将落到同一位置：${g.to}`"
+  },
+  {
+   "from": "Live session ${g.id} no longer matches ${g.file}; retry after it settles",
+   "to": "活动会话 ${g.id} 已不再匹配 ${g.file}；请待其稳定后重试"
+  },
+  {
+   "from": "`Source is not a directory: ${r}`",
+   "to": "`源路径不是目录：${r}`"
+  },
+  {
+   "from": "A previous OMP project move was interrupted; inspect ${C} before retrying",
+   "to": "之前的 OMP 项目移动被中断；请检查 ${C} 后再重试"
+  },
+  {
+   "from": "`Session changed during the move: ${pe.file}; retry`",
+   "to": "`移动期间会话 ${pe.file} 发生变更；请重试`"
+  },
+  {
+   "from": "`Move could not be rolled back; originals remain in ${",
+   "to": "`移动无法回滚；原文件保留在 ${"
+  },
+  {
+   "from": "`Directory not found: ${",
+   "to": "`目录不存在：${"
+  },
+  {
+   "from": "`Not an omp session file (no session header): ${",
+   "to": "`不是 omp 会话文件（无会话头）：${"
+  },
+  {
+   "from": "Cannot ${n} ${t}: another live omp process writes this session. Exit it first. Nothing was changed.",
+   "to": "无法${n} ${t}：另一个活动 omp 进程正在写入此会话。请先退出它。未做任何更改。"
+  },
+  {
+   "from": "`Output path is a directory: ${",
+   "to": "`输出路径是目录：${"
+  },
+  {
+   "from": "`Precise mode (${this.#x}/${Ght}): ${",
+   "to": "`精确模式（${this.#x}/${Ght}）：${"
+  },
+  {
+   "from": "The edit cannot reach ${p}: no credential for ${d.provider}.",
+   "to": "编辑无法触及 ${p}：${d.provider} 没有凭据。"
+  },
+  {
+   "from": "`Retry fallback model not found: ${",
+   "to": "`重试回退模型未找到：${"
+  },
+  {
+   "from": "No API key for retry fallback ${t.raw}",
+   "to": "重试回退 ${t.raw} 没有 API 密钥"
+  },
+  {
+   "from": "\n\nUse /handoff --local to save your task and recorded tool activity for a fresh session without another model call.`",
+   "to": "\n\n使用 /handoff --local 可将任务与已记录的工具活动保存到新会话，无需再次调用模型。`"
+  },
+  {
+   "from": "`Retry budget exhausted after ${Te} ${Te===1?\"retry\":\"retries\"}: ${le}",
+   "to": "`重试预算在 ${Te} 次重试后耗尽：${le}"
+  },
+  {
+   "from": "`Retry continuation failed locally: ${r}. Original error: ${e.errorMessage??\"Unknown error\"}`",
+   "to": "`重试续接在本地失败：${r}。原始错误：${e.errorMessage??\"未知错误\"}`"
+  },
+  {
+   "from": "Moved to worktree ${r} (${o}, ${n}).",
+   "to": "已移动到工作树 ${r}（${o}，${n}）。"
+  },
+  {
+   "from": "`cloned via ${mLe(e.clonedWith)}`",
+   "to": "`通过 ${mLe(e.clonedWith)} 克隆`"
+  },
+  {
+   "from": "post-checkout hook exited with ${r.exitCode}${i?`: ${i}`:\"\"}",
+   "to": "post-checkout 钩子以退出码 ${r.exitCode} 结束${i?`：${i}`:\"\"}"
+  },
+  {
+   "from": "post-checkout hook could not run: ${r instanceof Error?r.message:String(r)}",
+   "to": "post-checkout 钩子无法运行：${r instanceof Error?r.message:String(r)}"
+  },
+  {
+   "from": "skill and command rescan failed: ${r instanceof Error?r.message:String(r)}",
+   "to": "技能和命令重新扫描失败：${r instanceof Error?r.message:String(r)}"
+  },
+  {
+   "from": "`Worktree created, but ${",
+   "to": "`工作树已创建，但 ${"
+  },
+  {
+   "from": "Not inside a git repository: ${",
+   "to": "不在 git 仓库内：${"
+  },
+  {
+   "from": "`Invalid branch name: ${",
+   "to": "`无效的分支名：${"
+  },
+  {
+   "from": "Branch '${n}' already exists; pick another name.",
+   "to": "分支 '${n}' 已存在；请另选名称。"
+  },
+  {
+   "from": "Cannot create a worktree: ${e} has no commits.",
+   "to": "无法创建工作树：${e} 没有提交。"
+  },
+  {
+   "from": "HEAD is not on ${e.branch}; commits only reachable from HEAD are lost",
+   "to": "HEAD 不在 ${e.branch} 上；仅能从 HEAD 到达的提交将丢失"
+  },
+  {
+   "from": ": it changed while the session was closing.`",
+   "to": "：它在会话关闭期间发生了变化。`"
+  },
+  {
+   "from": "; its commits are on branch ${n.branch}`",
+   "to": "；其提交位于分支 ${n.branch}`"
+  },
+  {
+   "from": "Removed worktree ${Dt(n.path)}. Resuming opens in the directory you launch omp from${d}.",
+   "to": "已移除工作树 ${Dt(n.path)}。恢复会话时将在启动 omp 的目录中打开${d}。"
+  },
+  {
+   "from": "Removed worktree ${e.path} but failed to delete branch '${e.branch}'.",
+   "to": "已移除工作树 ${e.path}，但删除分支 '${e.branch}' 失败。"
+  },
+  {
+   "from": "Unknown /todo verb \"${r}\".",
+   "to": "未知的 /todo 操作 \"${r}\"。"
+  },
+  {
+   "from": "`Wrote todos to ${",
+   "to": "`待办已写入 ${"
+  },
+  {
+   "from": "`Failed to write todos: ${",
+   "to": "`写入待办失败：${"
+  },
+  {
+   "from": "`Failed to read todos: ${",
+   "to": "`读取待办失败：${"
+  },
+  {
+   "from": "`Could not parse ${",
+   "to": "`无法解析 ${"
+  },
+  {
+   "from": "No task matched \"${e}\". Use /todo to list current tasks.",
+   "to": "没有任务匹配 \"${e}\"。使用 /todo 列出当前任务。"
+  },
+  {
+   "from": "No task or phase matched \"${i}\".",
+   "to": "没有任务或阶段匹配 \"${i}\"。"
+  },
+  {
+   "from": "No task or phase matched \"${o}\".",
+   "to": "没有任务或阶段匹配 \"${o}\"。"
+  },
+  {
+   "from": "No task or phase matched \"${n}\".",
+   "to": "没有任务或阶段匹配 \"${n}\"。"
+  },
+  {
+   "from": "\"Marked all tasks completed.\"",
+   "to": "\"所有任务已标记为完成。\""
+  },
+  {
+   "from": "\"Marked all tasks abandoned.\"",
+   "to": "\"所有任务已标记为放弃。\""
+  },
+  {
+   "from": "\"Cleared all todos.\"",
+   "to": "\"已清空所有待办。\""
+  },
+  {
+   "from": "task:\"Marked completed\"",
+   "to": "task:\"已标记完成\""
+  },
+  {
+   "from": "task:\"Marked abandoned\"",
+   "to": "task:\"已标记放弃\""
+  },
+  {
+   "from": "task:\"Removed\"",
+   "to": "task:\"已移除\""
+  },
+  {
+   "from": "`Marked phase ${e} completed.`",
+   "to": "`阶段 ${e} 已标记为完成。`"
+  },
+  {
+   "from": "`Marked phase ${e} abandoned.`",
+   "to": "`阶段 ${e} 已标记为放弃。`"
+  },
+  {
+   "from": "Removed phase: ${",
+   "to": "已移除阶段：${"
+  },
+  {
+   "from": "Could not parse Markdown:\n  ${",
+   "to": "无法解析 Markdown：\n  ${"
+  },
+  {
+   "from": "Todos updated from editor: ${o.length} phase(s), ${s} task(s).",
+   "to": "已从编辑器更新待办：${o.length} 个阶段、${s} 个任务。"
+  },
+  {
+   "from": "Imported ${o.length} phase(s), ${s} task(s) from ${n}.",
+   "to": "已从 ${n} 导入 ${o.length} 个阶段、${s} 个任务。"
+  },
+  {
+   "from": "Imported ${r.length} phase(s), ${i} task(s) from ${t}.",
+   "to": "已从 ${t} 导入 ${r.length} 个阶段、${i} 个任务。"
+  },
+  {
+   "from": "Imported ${s.findings.length} finding(s) as security scan ${s.scan.id}.",
+   "to": "已导入 ${s.findings.length} 条发现，作为安全扫描 ${s.scan.id}。"
+  },
+  {
+   "from": "`Removed: ${r.task.content}`",
+   "to": "`已移除：${r.task.content}`"
+  },
+  {
+   "from": "Copied /btw ${n} to clipboard",
+   "to": "已复制 /btw ${n} 到剪贴板"
+  },
+  {
+   "from": "`/btw branch unavailable: ${",
+   "to": "`/btw 分支不可用：${"
+  },
+  {
+   "from": "Cannot branch /btw: ${",
+   "to": "无法分支 /btw：${"
+  },
+  {
+   "from": "`The agent stopped: ${",
+   "to": "`代理已停止：${"
+  },
+  {
+   "from": " went back to the editor`",
+   "to": " 已退回编辑器。`"
+  },
+  {
+   "from": "`The agent finished: sent it ${",
+   "to": "`代理已完成：已向它发送 ${"
+  },
+  {
+   "from": "Aside could not steer the agent: ${s??\"dropped\"}",
+   "to": "BTW 无法引导代理：${s??\"已丢弃\"}"
+  },
+  {
+   "from": "Cannot inject /btw prompt: ${",
+   "to": "无法注入 /btw 提示词：${"
+  },
+  {
+   "from": "/btw prompt not sent \\xB7 ${a} to retry",
+   "to": "/btw 提示词未发送 · ${a} 重试"
+  },
+  {
+   "from": "\"/btw prompt not sent\"",
+   "to": "\"/btw 提示词未发送\""
+  },
+  {
+   "from": "Cannot steer with /btw: ${",
+   "to": "无法用 /btw 引导：${"
+  },
+  {
+   "from": "BTW history could not be saved: ${",
+   "to": "BTW 历史记录无法保存：${"
+  },
+  {
+   "from": ". The session operation was stopped; retry after fixing storage. Unsaved answers remain in /btw.`",
+   "to": "。会话操作已停止；请修复存储后重试。未保存的回答仍保留在 /btw 中。`"
+  },
+  {
+   "from": "Cannot open /btw history: ${",
+   "to": "无法打开 /btw 历史记录：${"
+  },
+  {
+   "from": "Could not save /btw history: ${",
+   "to": "无法保存 /btw 历史记录：${"
+  },
+  {
+   "from": "`Reused secret ${",
+   "to": "`已复用密钥 ${"
+  },
+  {
+   "from": "`Secret detected${",
+   "to": "`检测到密钥${"
+  },
+  {
+   "from": "Secret \"@s:${b}\" already exists. Replace its stored value?",
+   "to": "密钥 \"@s:${b}\" 已存在。是否替换其存储的值？"
+  },
+  {
+   "from": "`Saved secret @s:${",
+   "to": "`已保存密钥 @s:${"
+  },
+  {
+   "from": "`Protected as ephemeral ${",
+   "to": "`已保护为临时密钥 ${"
+  },
+  {
+   "from": " (this session only)`",
+   "to": "（仅限此会话）`"
+  },
+  {
+   "from": "`Unsupported pasted image format: ${",
+   "to": "`不支持粘贴的图像格式：${"
+  },
+  {
+   "from": "`Press Enter again to run ${",
+   "to": "`再按一次回车以运行 ${"
+  },
+  {
+   "from": "; add a leading space to send \"${",
+   "to": "；在开头加空格可将 \""
+  },
+  {
+   "from": "\" as a message`",
+   "to": "\" 作为消息发送`"
+  },
+  {
+   "from": " is host-only during a collab session",
+   "to": " 在协作会话中仅限主机使用"
+  },
+  {
+   "from": "A bash command is already running. Press ${",
+   "to": "已有 bash 命令在运行。按 ${"
+  },
+  {
+   "from": "A Python execution is already running. Press ${",
+   "to": "已有 Python 执行在运行。按 ${"
+  },
+  {
+   "from": " to cancel it first.`",
+   "to": " 先取消它。`"
+  },
+  {
+   "from": "That command runs in the main session \\u2014 press ${",
+   "to": "该命令在主会话中运行——按 ${"
+  },
+  {
+   "from": " to return first`",
+   "to": " 先返回。`"
+  },
+  {
+   "from": "Press ${$i(\"app.clear\",this.ctx.keybindings)} again to clear the prompt",
+   "to": "再按一次 ${$i(\"app.clear\",this.ctx.keybindings)} 以清空输入区"
+  },
+  {
+   "from": "Press ${$i(\"app.exit\",this.ctx.keybindings)} again to exit",
+   "to": "再按一次 ${$i(\"app.exit\",this.ctx.keybindings)} 以退出"
+  },
+  {
+   "from": "Press ${$i(\"app.clear\",this.keybindings)} again to exit without saving the session log.",
+   "to": "再按一次 ${$i(\"app.clear\",this.keybindings)} 以退出不保存会话记录。"
+  },
+  {
+   "from": "Suspend (${$i(\"app.suspend\",this.ctx.keybindings)}) is not supported on this platform",
+   "to": "挂起（${$i(\"app.suspend\",this.ctx.keybindings)}）在此平台不受支持"
+  },
+  {
+   "from": "`Failed to suspend: ${",
+   "to": "`挂起失败：${"
+  },
+  {
+   "from": "Queued message with image for after compaction",
+   "to": "已排队含图片的消息，将在压缩后发送"
+  },
+  {
+   "from": "Queued message for after compaction",
+   "to": "已排队消息，将在压缩后发送"
+  },
+  {
+   "from": "Queued ${o.length} messages for after compaction",
+   "to": "已排队 ${o.length} 条消息，将在压缩后发送"
+  },
+  {
+   "from": "Sent first message; queued ${c} for later yields",
+   "to": "已发送首条消息；已排队 ${c} 条供后续轮次发送"
+  },
+  {
+   "from": "Queued message for when the agent yields",
+   "to": "已排队一条消息，待代理让出时发送"
+  },
+  {
+   "from": "Queued ${c} messages for when the agent yields",
+   "to": "已排队 ${c} 条消息，待代理让出时发送"
+  },
+  {
+   "from": " queued for when the agent yields`",
+   "to": " 已排队，待代理让出时发送`"
+  },
+  {
+   "from": "No local file backs ${a}",
+   "to": "无法为 ${a} 找到对应的本地文件"
+  },
+  {
+   "from": "No local file backs ${r}",
+   "to": "无法为 ${r} 找到对应的本地文件"
+  },
+  {
+   "from": "Left out ${s} blank placeholder image${s===1?\"\":\"s\"}",
+   "to": "已排除 ${s} 张空白占位图"
+  },
+  {
+   "from": "`Unsupported clipboard image format: ${",
+   "to": "`不支持的剪贴板图像格式：${"
+  },
+  {
+   "from": "Image not found at ${s}. Over SSH this path is local to your terminal \\u2014 paste the image directly (clipboard image-paste shortcut) to send its bytes.",
+   "to": "在 ${s} 未找到图像。通过 SSH 时此路径属于你的终端本机——请直接粘贴图像（剪贴板粘贴快捷键）以发送其字节。"
+  },
+  {
+   "from": "Image not found at ${s}",
+   "to": "在 ${s} 未找到图像"
+  },
+  {
+   "from": "`Pasted ${t} lines`",
+   "to": "`已粘贴 ${t} 行`"
+  },
+  {
+   "from": "Saved ${t} pasted lines to local://${r}",
+   "to": "已将 ${t} 行粘贴内容保存至 local://${r}"
+  },
+  {
+   "from": "Tool activity is hidden \\u2014 show it with ${t} before expanding",
+   "to": "工具活动已隐藏——展开前请用 ${t} 显示"
+  },
+  {
+   "from": "Tool output expansion: ${this.ctx.toolOutputExpanded?\"enabled\":\"disabled\"}",
+   "to": "工具输出展开：${this.ctx.toolOutputExpanded?\"已启用\":\"已停用\"}"
+  },
+  {
+   "from": "Thinking blocks: ${this.ctx.hideThinkingBlock?\"hidden\":\"visible\"}",
+   "to": "思考块：${this.ctx.hideThinkingBlock?\"已隐藏\":\"已显示\"}"
+  },
+  {
+   "from": "`Failed to open external editor: ${",
+   "to": "`打开外部编辑器失败：${"
+  },
+  {
+   "from": "A :${n} suffix sets the main session's service tier; unfocus the subagent first.",
+   "to": "${n} 后缀用于设置主会话的服务层级；请先取消聚焦子代理。"
+  },
+  {
+   "from": "Session-only model: ${t}. Use ${o} or /model for roles.",
+   "to": "仅会话模型：${t}。使用 ${o} 或 /model 设置角色。"
+  },
+  {
+   "from": "Task subagent model (session-only): ${x}. Use /agents to persist.",
+   "to": "任务子代理模型（仅会话）：${x}。使用 /agents 持久化。"
+  },
+  {
+   "from": " role cleared (this session)`",
+   "to": " 的角色已清除（仅限此会话）`"
+  },
+  {
+   "from": " role cleared \\u2014 auto-selection applies`",
+   "to": " 的角色已清除——自动选择生效`"
+  },
+  {
+   "from": "`Default model: ${",
+   "to": "`默认模型：${"
+  },
+  {
+   "from": " fallbacks cleared`",
+   "to": " 的回退已清除`"
+  },
+  {
+   "from": "`Quick-switch cycle: ${",
+   "to": "`快速切换循环：${"
+  },
+  {
+   "from": " icon reset`",
+   "to": " 图标已重置`"
+  },
+  {
+   "from": " icon saved`",
+   "to": " 图标已保存`"
+  },
+  {
+   "from": "Could not set the ${i} icon: ${ze(s)}",
+   "to": "无法设置 ${i} 图标：${ze(s)}"
+  },
+  {
+   "from": "`Uninstalling ${",
+   "to": "`正在卸载 ${"
+  },
+  {
+   "from": "`Uninstall failed: ${",
+   "to": "`卸载失败：${"
+  },
+  {
+   "from": "`Install failed: ${",
+   "to": "`安装失败：${"
+  },
+  {
+   "from": "`Failed to delete session: ${",
+   "to": "`删除会话失败：${"
+  },
+  {
+   "from": "Resumed session, moved here from missing ${Dt(o.movedFrom)}",
+   "to": "已恢复会话，从缺失位置 ${Dt(o.movedFrom)} 移到这里"
+  },
+  {
+   "from": "Resumed session in ${Dt(c)}",
+   "to": "已在 ${Dt(c)} 恢复会话"
+  },
+  {
+   "from": "Session directory ${Dt(u)} is missing or cannot be entered; continuing in ${Dt(c)}",
+   "to": "会话目录 ${Dt(u)} 缺失或无法进入；继续在 ${Dt(c)} 中运行"
+  },
+  {
+   "from": "Could not move the session here from missing ${Dt(o.cwd)}: ${i instanceof Error?i.message:String(i)}",
+   "to": "无法从缺失位置 ${Dt(o.cwd)} 将会话移到这里：${i instanceof Error?i.message:String(i)}"
+  },
+  {
+   "from": "`Starting sign-in: ${",
+   "to": "`开始登录：${"
+  },
+  {
+   "from": "If sign-in didn\\u2019t finish, paste the address from your browser (or the code it shows), then press ${Ar(\"enter\")}:",
+   "to": "如果登录未完成，请粘贴浏览器中的地址（或它显示的代码），然后按 ${Ar(\"enter\")}："
+  },
+  {
+   "from": "Logout skipped: ${t.label} is no longer stored for ${r}.",
+   "to": "已跳过登出：${r} 不再存储 ${t.label}。"
+  },
+  {
+   "from": "Signed out ${t.label} on this device",
+   "to": "已在此设备上登出 ${t.label}"
+  },
+  {
+   "from": "Disconnected ${t.label} from ${r}",
+   "to": "已将 ${t.label} 从 ${r} 断开连接"
+  },
+  {
+   "from": "Successfully logged out ${t.label} from ${r}",
+   "to": "已成功将 ${t.label} 从 ${r} 登出"
+  },
+  {
+   "from": "Credential removed from ${o}",
+   "to": "已从 ${o} 移除凭据"
+  },
+  {
+   "from": "Could not disconnect the account. Finish at ${u.label}: ${u.url}",
+   "to": "无法断开该账户。请在 ${u.label} 完成操作：${u.url}"
+  },
+  {
+   "from": " is still available through another sign-in or key.`",
+   "to": " 仍可通过其他登录方式或密钥使用。`"
+  },
+  {
+   "from": " is still authenticated via ${s}`",
+   "to": " 仍通过 ${s} 处于已认证状态`"
+  },
+  {
+   "from": "`Logout failed: ${",
+   "to": "`登出失败：${"
+  },
+  {
+   "from": "`Could not load stored credentials: ${",
+   "to": "`无法加载已存储的凭据：${"
+  },
+  {
+   "from": " Current auth comes from ${s}; remove that source to log out.`",
+   "to": " 当前认证来自 ${s}；请移除该来源后再登出。`"
+  },
+  {
+   "from": "Logout skipped: no stored credentials for ${i}.${a}",
+   "to": "登出已跳过：${i} 没有已存储的凭据。${a}"
+  },
+  {
+   "from": "`Could not load provider accounts: ${",
+   "to": "`无法加载供应商账户：${"
+  },
+  {
+   "from": "No stored OAuth accounts for ${n}. Current auth comes from ${o}.",
+   "to": "${n} 没有已存储的 OAuth 账户。当前认证来自 ${o}。"
+  },
+  {
+   "from": "No stored OAuth accounts for ${n}. Use /login to add one.",
+   "to": "${n} 没有已存储的 OAuth 账户。使用 /login 添加一个。"
+  },
+  {
+   "from": " is no longer available to pin.`",
+   "to": " 已无法再固定。`"
+  },
+  {
+   "from": "Pinned ${i.label} to this session for ${n}.",
+   "to": "已将 ${i.label} 固定到此会话（${n}）。"
+  },
+  {
+   "from": "Pinned ${c.label} to this session for ${o}.",
+   "to": "已将 ${c.label} 固定到此会话（${o}）。"
+  },
+  {
+   "from": "`Could not load saved resets: ${",
+   "to": "`无法加载已保存的重置：${"
+  },
+  {
+   "from": "Reset failed for ${e.label}: ",
+   "to": "${e.label} 重置失败："
+  },
+  {
+   "from": "Unknown debug tool \"${",
+   "to": "未知的调试工具 \"${"
+  },
+  {
+   "from": "\"; /debug lists them`",
+   "to": "\"；/debug 可列出它们`"
+  }
+ ]
+}
