@@ -80,6 +80,7 @@ python3 scripts/extract-chrome.py        # 从已安装 omp 的 src/ 重抽 chro
 python3 scripts/patch-omp.py dry-run     # 只报告每条词表的命中情况，不写文件
 python3 scripts/patch-omp.py apply       # 应用：自动备份 dist/cli.js.bak-<版本>，写后冒烟 omp --version，失败自动还原
 python3 scripts/patch-omp.py status      # 按区域统计：待替换 / 已应用 / 未命中
+python3 scripts/audit-patch.py            # 词表审计：未命中、子串重叠、原始中文字节（只读）
 python3 scripts/patch-omp.py restore     # 从备份还原原始文件
 ```
 
@@ -90,7 +91,7 @@ python3 scripts/patch-omp.py restore     # 从备份还原原始文件
 - 加载时强校验：`from` 不得是 `to` 的子串；字段条目的 `to` 必须保留 `from` 的键名/引号包装；`from`/`to` 未转义反引号数量必须一致（模板内裸反引号会终止模板字符串）；
 - 条目按 `from` 长度降序应用（先长后短，避免子串互相干扰）；重复应用幂等（已应用的条目自动跳过）。
 
-升级 `omp` 后：`extract-chrome.py` 重抽候选 → 对照 `dry-run` 的未命中清单更新词表 → 重新 `apply`。备份按版本命名（`cli.js.bak-<版本>`），互不覆盖。
+升级 `omp` 后：`extract-chrome.py` 重抽候选 → 对照 `dry-run` 的未命中清单更新词表 → `audit-patch.py` 复核（未命中/重叠/转义）→ 重新 `apply`。备份按版本命名（`cli.js.bak-<版本>`），互不覆盖。
 
 ## 词表结构
 
