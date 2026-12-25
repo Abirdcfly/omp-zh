@@ -217,6 +217,7 @@
   "skills:install": "安装注册表中的技能",
   "skills:installed": "列出已安装的注册表技能",
   "skills:update": "在允许范围内更新注册表技能",
+  "dose": "为本会话调节模型剂量（按预设，或形如 L43N1087+0.2 的写法）",
   "effort": "设置本会话的推理强度（思考等级、智能度）；shift+tab 循环切换等级",
   "precise": "切换精确模式（Jev 检测到偷工减料时自动继续）",
   "ultrafast": "在支持的 OpenAI 系列模型上切换 Ultrafast 服务",

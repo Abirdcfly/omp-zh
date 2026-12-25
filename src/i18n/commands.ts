@@ -13,7 +13,8 @@ import { type PropertySnapshot, patchProperty, restoreProperty, type Translator 
 type AnyCommand = {
 	name?: string;
 	description?: unknown;
-	subcommands?: Array<{ name?: string; description?: unknown; usage?: string }>;
+	acpDescription?: unknown;
+	subcommands?: Array<{ name?: string; description?: unknown; acpDescription?: unknown; usage?: string }>;
 };
 
 export interface CommandsPatchStats {
@@ -57,11 +58,17 @@ export class CommandsPatch {
 			if (zh && typeof spec.description === "string" && spec.description !== zh) {
 				if (this.#set(spec as Record<string, any>, "description", zh)) this.#stats.commands++;
 			}
+			if (zh && typeof (spec as AnyCommand).acpDescription === "string") {
+				this.#set(spec as Record<string, any>, "acpDescription", zh);
+			}
 			for (const sub of spec.subcommands ?? []) {
 				if (!sub?.name) continue;
 				const subZh = translator.command(spec.name, sub.name);
 				if (subZh && typeof sub.description === "string" && sub.description !== subZh) {
 					if (this.#set(sub as Record<string, any>, "description", subZh)) this.#stats.subcommands++;
+				}
+				if (subZh && typeof (sub as AnyCommand).acpDescription === "string") {
+					this.#set(sub as Record<string, any>, "acpDescription", subZh);
 				}
 			}
 		}
