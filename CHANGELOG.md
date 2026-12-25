@@ -9,6 +9,9 @@
 - 修复 `/zh-cn capture on` 需重载才生效：界面文案补丁在渲染时实时读取缺词收集开关。
 - 已知边界：19.8.x 的 `pi-tui` 响应式 JSX 移除了旧 `Text` 组件，界面文案补丁与缺词收集在该版本上无法接管（设置面板、命令与补全不受影响）。
 - `scripts/coverage.ts` 在 19.x 下先加载 `config/all-settings` 激活设置注册，运行时清单不再回退到 18.22.2 快照。
+- 新增源码补丁工具链（实测 omp 19.8.14）：`scripts/extract-chrome.py` 从已安装 omp 的 src/ 抽取插件覆盖不到的 chrome 候选并核对 cli.js 命中；`scripts/patch-omp.py` 提供 dry-run / apply / status / restore（自动备份 `cli.js.bak-<版本>`、写后冒烟、失败自动还原）；`patch/areas-19.8.14/` 词表 22 区域 1160 条，接管设置页标签名/导语、对话框/面板/选择器、状态栏/dock、命令报告、安装向导、快捷键帮助、工具视图标题等。
+- 补丁写入统一转为 `\uXXXX` 转义（纯 ASCII）：bun 对插入原始 UTF-8 的大文件会按 latin1 解码导致全部中文乱码；词表加载强校验锚点包装、反引号配平与子串碰撞（曾实测 `t:"accent"` 误伤主题色表 `accent:"accent"`）。
+- CLI 帮助文本暂不纳入补丁（保持英文）。
 
 ## 1.1.0
 

@@ -19,9 +19,11 @@
 已知边界（上游没有对应接口，无法从插件侧改写）：
 
 - 状态栏、footer / header 的自定义渲染（交互与 RPC 模式下 `setFooter` / `setHeader` 是空操作）；
-- 19.x 起设置面板的标签页名与导语内联在未导出模块（`ui/overlays/settings/pages.ts`）中，插件侧拿不到引用，标签页名保持英文；设置条目、分组、选项仍是中文；
-- 19.8.x 起 `pi-tui` 改为响应式 JSX 渲染，根包不再导出旧的 `Text` 组件；界面文案补丁（含缺词收集）在 19.8.x 上无法接管，对话框、命令报告等保持英文；
+- 19.x 起设置面板的标签页名与导语内联在未导出模块（`ui/overlays/settings/pages.ts`）中，插件侧拿不到引用；设置条目、分组、选项仍是中文；
+- 19.8.x 起 `pi-tui` 改为响应式 JSX 渲染，根包不再导出旧的 `Text` 组件；插件的界面文案补丁（含缺词收集）在 19.8.x 上无法接管；
 - 帮助正文、模型输出、工具原始输出（这些属于内容而非界面文案）。
+
+插件够不着的上述界面文案，由**源码补丁工具**接管（见「源码补丁」一节）：直接替换 `dist/cli.js` 中的字符串，覆盖设置页标签名/导语、对话框/面板/选择器、状态栏/dock、命令报告、安装向导、快捷键帮助、工具视图标题等。CLI 帮助文本暂不纳入（保持英文）。
 
 ## 环境要求
 
@@ -68,6 +70,27 @@ omp plugin install <仓库目录>
 插件自身配置保存在 `<agentDir>/omp-zh.json`，不改动 `omp` 的 `config.yml`。环境变量 `OMP_ZH=0/1` 可临时覆盖总开关。
 
 插件同时在 `omp` 的设置面板里注册了四个中文设置项（启用、范围、界面文案、缺词收集），可以直接在 `/settings` 里改。
+
+## 源码补丁
+
+插件运行时接管不了的界面文案，用 `scripts/patch-omp.py` 直接替换 `dist/cli.js` 里的字符串实现汉化。词表按区域分文件放在 `patch/areas-<版本>/`，当前适配 **19.8.14**（22 个区域、1160 条、约 1444 处替换）。
+
+```bash
+python3 scripts/extract-chrome.py        # 从已安装 omp 的 src/ 重抽 chrome 候选并核对 cli.js 命中（维护词表用）
+python3 scripts/patch-omp.py dry-run     # 只报告每条词表的命中情况，不写文件
+python3 scripts/patch-omp.py apply       # 应用：自动备份 dist/cli.js.bak-<版本>，写后冒烟 omp --version，失败自动还原
+python3 scripts/patch-omp.py status      # 按区域统计：待替换 / 已应用 / 未命中
+python3 scripts/patch-omp.py restore     # 从备份还原原始文件
+```
+
+词表约定（候选由 `extract-chrome.py` 产出，人工整理成条目）：
+
+- `from` 必须是 `dist/cli.js` 中的精确子串且带锚点：字段用 `label:"…"`、span 用 `t:"…"`、模板用反引号/`${` 锚定静态段。裸词会误伤标识符与数据值（实测 `t:"accent"` 是主题色表 `accent:"accent"` 的子串，曾导致主题崩溃），加载词表时会做碰撞审计；
+- 中文一律写成 `\uXXXX` 转义（`patch-omp.py` 自动处理）：原始 bundle 是纯 ASCII，插入原始 UTF-8 后 bun 会对大文件按 latin1 解码，导致全部中文乱码——这是本工具最关键的一条约定；
+- 加载时强校验：`from` 不得是 `to` 的子串；字段条目的 `to` 必须保留 `from` 的键名/引号包装；`from`/`to` 未转义反引号数量必须一致（模板内裸反引号会终止模板字符串）；
+- 条目按 `from` 长度降序应用（先长后短，避免子串互相干扰）；重复应用幂等（已应用的条目自动跳过）。
+
+升级 `omp` 后：`extract-chrome.py` 重抽候选 → 对照 `dry-run` 的未命中清单更新词表 → 重新 `apply`。备份按版本命名（`cli.js.bak-<版本>`），互不覆盖。
 
 ## 词表结构
 
