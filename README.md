@@ -73,7 +73,7 @@ omp plugin install <仓库目录>
 
 ## 源码补丁
 
-插件运行时接管不了的界面文案，用 `scripts/patch-omp.py` 直接替换 `dist/cli.js` 里的字符串实现汉化。词表按区域分文件放在 `patch/areas-<版本>/`，当前适配 **19.8.14**（21 个区域、1160 条、约 1444 处替换）。
+词表按区域分文件放在 `patch/areas-<版本>/`，当前适配 **19.8.14**（22 个区域、1260 条、1560 处替换）。
 
 ```bash
 python3 scripts/extract-chrome.py        # 从已安装 omp 的 src/ 重抽 chrome 候选并核对 cli.js 命中（维护词表用）

@@ -10,6 +10,7 @@
 - 已知边界：19.8.x 的 `pi-tui` 响应式 JSX 移除了旧 `Text` 组件，界面文案补丁与缺词收集在该版本上无法接管（设置面板、命令与补全不受影响）。
 - `scripts/coverage.ts` 在 19.x 下先加载 `config/all-settings` 激活设置注册，运行时清单不再回退到 18.22.2 快照。
 - 新增源码补丁工具链（实测 omp 19.8.14）：`scripts/extract-chrome.py` 从已安装 omp 的 src/ 抽取插件覆盖不到的 chrome 候选并核对 cli.js 命中；`scripts/patch-omp.py` 提供 dry-run / apply / status / restore（自动备份 `cli.js.bak-<版本>`、写后冒烟、失败自动还原）；`patch/areas-19.8.14/` 词表 21 区域 1160 条，接管设置页标签名/导语、对话框/面板/选择器、状态栏/dock、命令报告、安装向导、快捷键帮助、工具视图标题等。
+- 新增 `agents-dashboard` 区域词表（100 条、111 处）：`/agents` 代理面板汉化——作用域侧栏（项目/用户/内置）、列表列头（模型/预走/顾问/来源）、详情区标签、新建/审阅代理流程、模式输入提示、底部按钮与按键提示、运行时错误通告；代理名、模型名、on/off 输入值与 @smol、:level 语法示例保持原文。
 - 补丁写入统一转为 `\uXXXX` 转义（纯 ASCII）：bun 对插入原始 UTF-8 的大文件会按 latin1 解码导致全部中文乱码；词表加载强校验锚点包装、反引号配平与子串碰撞（曾实测 `t:"accent"` 误伤主题色表 `accent:"accent"`）。
 - CLI 帮助文本暂不纳入补丁（保持英文）。
 
