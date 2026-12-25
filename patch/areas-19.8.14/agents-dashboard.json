@@ -101,6 +101,9 @@
     { "from": "title:\"Agents\"", "to": "title:\"代理\"" },
     { "from": "head:\"Agents\"", "to": "head:\"代理\"" },
     { "from": "aria:\"Agents\"", "to": "aria:\"代理\"" },
-    { "from": "style(\"dim\",\"off\")", "to": "style(\"dim\",\"关\")" }
+    { "from": "style(\"dim\",\"off\")", "to": "style(\"dim\",\"关\")" },
+    { "from": "flag(\"prewalk\",f.prewalk)", "to": "flag(\"预走\",f.prewalk)" },
+    { "from": "flag(\"advisor\",f.advisor)", "to": "flag(\"顾问\",f.advisor)" },
+    { "from": "style(\"muted\",`${b}:`)", "to": "style(\"muted\",`${b}：`)" }
   ]
 }

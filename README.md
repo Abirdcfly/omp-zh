@@ -73,7 +73,7 @@ omp plugin install <仓库目录>
 
 ## 源码补丁
 
-词表按区域分文件放在 `patch/areas-<版本>/`，当前适配 **19.8.14**（23 个区域、1363 条、1682 处替换）。
+词表按区域分文件放在 `patch/areas-<版本>/`，当前适配 **19.8.14**（23 个区域、1366 条、1685 处替换）。
 
 ```bash
 python3 scripts/extract-chrome.py        # 从已安装 omp 的 src/ 重抽 chrome 候选并核对 cli.js 命中（维护词表用）
