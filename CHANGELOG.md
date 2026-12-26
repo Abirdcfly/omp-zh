@@ -14,6 +14,8 @@
 - 新增 `agent-hub` 区域词表（103 条、120 处）：Agent Hub 活动面板（`/hub`）汉化——名册与列表列头（费用/时间/请求/工具/令牌/上下文）、详情区（任务/当前/用量/谱系/子代理/注册于/变更/输出/补丁/工作树分支）、唤醒与终止通告、搜索与跟随状态、按键提示、转录查看器头部（代理中心）、空态与加载文案；模型名、状态码与 req/tools/tok 指标缩写保持原文。
 - 补丁写入统一转为 `\uXXXX` 转义（纯 ASCII）：bun 对插入原始 UTF-8 的大文件会按 latin1 解码导致全部中文乱码；词表加载强校验锚点包装、反引号配平与子串碰撞（曾实测 `t:"accent"` 误伤主题色表 `accent:"accent"`）。
 - CLI 帮助文本暂不纳入补丁（保持英文）。
+- 新增 `scripts/extract-remaining.py` 复用提取脚本：基于 `extract-chrome.py` 的候选扫描，对照当前词表与已打补丁的 `cli.js` 剔除已译和重叠项，并补扫界面目录的双引号字面量，产出 `catalog/_extract/remaining.json` / `remaining.md`（支持 `--scope`、`--all`、`--table`、`--out`），供后续升级或增补词表复用。
+- 用该脚本补齐 `ui/` 残余界面文案，新增 9 个区域词表（`ui-apps`、`ui-keys`、`ui-advisor`、`ui-panels`、`ui-pickers`、`ui-setup`、`ui-tools`、`ui-transcript`、`ui-remaining`），共 873 条、1013 处替换；19.8.14 词表达 32 区域 2239 条 2698 处，审计与备份重放均严格幂等。样式 token、按键名、命令名、协议名与工具原始输出保持原文。
 
 ## 1.1.0
 
