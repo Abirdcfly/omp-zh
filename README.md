@@ -35,7 +35,7 @@
 1. 克隆仓库到本地任意目录：
 
    ```bash
-   git clone https://github.com/Abirdcfly/omp-zh.git
+   git clone git@github.com:red-blakTree/omp-zh.git
    ```
 
 2. 在 omp 的 agent 配置文件 `~/.omp/agent/config.yml` 的 `extensions` 列表里加入本插件入口（路径指向克隆下来的仓库）：
